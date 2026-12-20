@@ -97,6 +97,15 @@ body.reading #mini{display:block}
 @media(max-width:440px){#bar .np{display:none}#bar .in{justify-content:space-between}}
 html[data-theme=dark] #pgs img{filter:invert(.92) hue-rotate(180deg);background:#000}
 @media(prefers-color-scheme:dark){html:not([data-theme=light]) #pgs img{filter:invert(.92) hue-rotate(180deg);background:#000}}
+.bd{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}
+.bd i{font-style:normal;font-size:11px;font-weight:700;line-height:1;padding:4px 6px;border:1.5px solid var(--line);color:var(--grey);white-space:nowrap}
+.bd i.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.bd i.part{border-color:var(--ink);color:var(--ink)}
+.bd i.new{background:var(--red);border-color:var(--red);color:#fff}
+#list .d{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px}
+#list .d .bd{margin-left:6px}
+#nav .st .bd{margin:0;flex-direction:column;align-items:flex-end}
+#mkread{white-space:nowrap}
 </style><script>(function(){try{var t=JSON.parse(localStorage.getItem('im-theme')||'"system"');if(t!=='system')document.documentElement.dataset.theme=t}catch(e){}})()</script>
 </head><body>
 <div id="bar"><div class="in"><button id="menu" aria-controls="drawer" aria-expanded="false">&#9776; Episodes</button><button id="rdtop" style="background:none;color:var(--ink)">Read</button><span class="np" id="np"></span><div id="thm" role="group" aria-label="Appearance"><button data-t="light" aria-label="Light mode">Light</button><button data-t="system" aria-label="Match system">Auto</button><button data-t="dark" aria-label="Dark mode">Dark</button></div></div></div>
@@ -111,14 +120,14 @@ html[data-theme=dark] #pgs img{filter:invert(.92) hue-rotate(180deg);background:
 <audio id="au" controls preload="metadata"></audio>
 <div class="row" id="sp"></div>
 <div class="row"><button id="back">Back 15s</button><button id="fwd">Forward 30s</button><button id="nextc">Next chapter</button></div>
-<div class="row"><button id="save">Save for offline</button></div>
+<div class="row"><button id="save">Save for offline</button><button id="alerts">Turn on new-episode alerts</button></div>
 <div class="row"><button id="rdbtn">Read along (player stays on screen)</button></div>
 <div class="row rd"><a id="rdpdf" href="/report.pdf" target="_blank" rel="noopener">Read along in the report (PDF)</a><a id="rddoc" href="https://claude.ai/artifact/FzQc1DjVeabDAbyJLi5qfo" target="_blank" rel="noopener">Open the live doc</a></div>
 <ul id="ch"></ul>
 <p class="note">Your place in each episode and your speed are remembered on this device. Saved episodes play without a signal, and their report pages open offline too. When an episode ends, the next one in its series starts.</p>
 </section>
 </main>
-<section id="reader" aria-label="Report reader"><div class="rh"><button id="rclose" aria-label="Close reader">&larr; Back</button><b id="rtitle">Report</b><span id="pgn"></span><button id="zoom" aria-label="Zoom pages">1x</button><label title="Turn pages with the audio"><input type="checkbox" id="follow" checked> Follow</label></div><div id="pgs"></div></section>
+<section id="reader" aria-label="Report reader"><div class="rh"><button id="rclose" aria-label="Close reader">&larr; Back</button><b id="rtitle">Report</b><span id="pgn"></span><button id="mkread" aria-pressed="false">Mark read</button><button id="zoom" aria-label="Zoom pages">1x</button><label title="Turn pages with the audio"><input type="checkbox" id="follow" checked> Follow</label></div><div id="pgs"></div></section>
 <div id="mini"><div class="mt"><b id="mtag"></b><span id="mch"></span><em id="mtime"></em></div><input type="range" id="mseek" min="0" max="100" step="1" value="0" aria-label="Seek"><div class="mb"><button id="mb15" aria-label="Back 15 seconds">&minus;15</button><button id="mpp">Play</button><button id="mf30" aria-label="Forward 30 seconds">+30</button><button id="mnext">Next &rsaquo;</button><button id="mspd" aria-label="Speed">1x</button></div></div>
 <script>
 fetch("/episodes.json",{cache:"no-cache"}).then(r=>r.json()).catch(()=>caches.match("/episodes.json").then(r=>r?r.json():[])).then(EPS=>{window.__EPS=EPS;
@@ -130,7 +139,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const store={get(k,d){try{const v=localStorage.getItem('im-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('im-'+k,JSON.stringify(v))}catch(e){}}};
 let cur=null,speed=store.get('speed',1);
 const SER=[...new Set(E.map(e=>e.series))];
-$('list').innerHTML=SER.map(sr=>`<li class="sh">${esc(sr)}</li>`+E.map((e,i)=>e.series!==sr?'':`<li><button data-i="${i}"><span class="num">${esc(e.tag??String(e.n).padStart(2,'0'))}</span><span class="t">${esc(e.title)}</span><span class="d">${fmt(e.dur)}</span></button></li>`).join('')).join('');
+$('list').innerHTML=SER.map(sr=>`<li class="sh">${esc(sr)}</li>`+E.map((e,i)=>e.series!==sr?'':`<li><button data-i="${i}"><span class="num">${esc(e.tag??String(e.n).padStart(2,'0'))}</span><span class="t">${esc(e.title)}</span><span class="d">${fmt(e.dur)}<span class="bd" id="bd${i}">${badges(e)}</span></span></button></li>`).join('')).join('');
 const speeds=[1,1.15,1.3,1.5];
 function drawSpeed(){$('sp').innerHTML=speeds.map(s=>`<button data-s="${s}" class="${s==speed?'sel':''}">${s}x</button>`).join('')}
 function load(i,play){
@@ -165,7 +174,12 @@ const relOf=e=>e.released||(e.date_sort?String(e.date_sort).replace(/(\d{4})(\d\
 const dLabel=d=>{if(!d)return'Undated';const t=new Date(d+'T12:00:00');return t.toLocaleDateString(undefined,{weekday:'short',month:'long',day:'numeric',year:'numeric'})};
 let filt=store.get('filt','All');
 const FL=['All',...SER];
-function status(e){if(store.get('done-'+e.file,false))return['Played',''];const p=store.get('pos-'+e.file,0);if(p>5)return[Math.min(99,Math.round(p/e.dur*100))+'% in',''];return['New','new']}
+function heardPct(e){if(store.get('done-'+e.file,false))return 100;const p=store.get('pos-'+e.file,0);return p>5?Math.min(100,Math.round(p/e.dur*100)):0}
+function isRead(e){return store.get('read-'+e.file,false)}
+function badges(e){const h=heardPct(e),r=isRead(e);if(!h&&!r)return '<i class="new" title="Not started">New</i>';
+  return `<i class="${h>=95?'on':h?'part':''}" title="${h>=95?'Listened':h?'Listened '+h+'%':'Not listened'}">${h>=95?'Heard':h?h+'% heard':'Not heard'}</i><i class="${r?'on':''}" title="${r?'Read':'Not read'}">${r?'Read':'Unread'}</i>`}
+function status(e){return[`<span class="bd">${badges(e)}</span>`,'']}
+function refreshBadges(){E.forEach((e,i)=>{const b=document.getElementById('bd'+i);if(b)b.innerHTML=badges(e)});if(document.body.classList.contains('open')||document.body.classList.contains('wide'))drawNav()}
 function drawNav(){
   $('flt').innerHTML=FL.map(f=>`<button data-f="${esc(f)}" class="${f===filt?'sel':''}">${esc(f==='Sector deep dives'?'Deep dives':f==='Weekly updates'?'Weekly':f)}</button>`).join('');
   const q=$('q').value.trim().toLowerCase();
@@ -174,7 +188,7 @@ function drawNav(){
   let html='',lastD=null;
   idx.forEach(i=>{const e=E[i],d=relOf(e);if(d!==lastD){html+=`<li class="dh">${esc(dLabel(d))}</li>`;lastD=d}
     const[st,cl]=status(e);
-    html+=`<li><button data-i="${i}" class="${i===cur?'on':''}"><span class="tg">${esc(e.tag??String(e.n).padStart(2,'0'))}</span><span class="tt">${esc(e.title)}<span class="sr">${esc(e.series)} · ${fmt(e.dur)}</span></span><span class="st ${cl}">${esc(st)}</span></button></li>`});
+    html+=`<li><button data-i="${i}" class="${i===cur?'on':''}"><span class="tg">${esc(e.tag??String(e.n).padStart(2,'0'))}</span><span class="tt">${esc(e.title)}<span class="sr">${esc(e.series)} · ${fmt(e.dur)}</span></span><span class="st ${cl}">${st}</span></button></li>`});
   $('nav').innerHTML=html||'<li class="empty">No episodes match.</li>';
 }
 const wideMQ=matchMedia('(min-width:1280px)');
@@ -197,7 +211,7 @@ $('follow').checked=follow;$('follow').addEventListener('change',ev=>{follow=ev.
 let zm=store.get('zoom',1);const ZS=[1,1.5,2];function setZoom(){$('pgs').style.setProperty('--z',zm);$('zoom').textContent=zm+'x';store.set('zoom',zm)}
 $('zoom').addEventListener('click',()=>{const pgEl=$('pg'+(parseInt(($('pgn').textContent.match(/\d+/)||[1])[0])));zm=ZS[(ZS.indexOf(zm)+1)%ZS.length];setZoom();if(pgEl)$('pgs').scrollTop=pgEl.offsetTop-10});setZoom();
 function buildPages(){if(built)return;built=true;let h='';for(let i=1;i<=NP;i++){const n=String(i).padStart(2,'0');h+=`<img id="pg${i}" data-p="${i}" src="/report/p-${n}.jpg" width="900" height="1250" loading="${i<4?'eager':'lazy'}" alt="Report page ${i}">`}$('pgs').innerHTML=h;
-  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)$('pgn').textContent='p. '+en.target.dataset.p+' / '+NP})},{root:$('pgs'),rootMargin:'-45% 0px -45% 0px'});
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{const pg=+en.target.dataset.p;if(en.isIntersecting){$('pgn').textContent='p. '+pg+' / '+NP;clearTimeout(en.target._t);en.target._t=setTimeout(()=>notePage(pg),1500)}else clearTimeout(en.target._t)})},{root:$('pgs'),rootMargin:'-40% 0px -40% 0px'});
   document.querySelectorAll('#pgs img').forEach(im=>io.observe(im))}
 function pageFor(){if(cur==null)return 1;const e=E[cur],k=chIdx(),c=e.ch[k];return(c&&c.page)||e.pdf_page||1}
 function goPage(pg,smooth){const el=$('pg'+pg);if(el)$('pgs').scrollTo({top:el.offsetTop-10,behavior:smooth?'smooth':'auto'})}
@@ -227,6 +241,33 @@ function applyTheme(t){if(t==='system')delete document.documentElement.dataset.t
   document.querySelectorAll('meta[name=theme-color]').forEach(m=>{const dark=t==='dark'||(t==='system'&&m.media.includes('dark'));if(t==='system'){m.content=m.media.includes('dark')?'#0e0e0e':'#ffffff'}else{m.content=t==='dark'?'#0e0e0e':'#ffffff'}})}
 applyTheme(store.get('theme','system'));
 $('thm').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;store.set('theme',b.dataset.t);applyTheme(b.dataset.t)});
+
+// read tracking: viewing every page of the current episode's section marks it read
+const seen={};
+function epRange(e){const ps=e.ch.map(c=>c.page).filter(Boolean);if(e.pdf_page)ps.push(e.pdf_page);return ps.length?[Math.min(...ps),Math.max(...ps)]:null}
+function drawMk(){if(cur==null)return;const r=isRead(E[cur]);$('mkread').textContent=r?'\u2713 Read':'Mark read';$('mkread').setAttribute('aria-pressed',String(r))}
+function setRead(e,v){store.set('read-'+e.file,v);drawMk();refreshBadges()}
+$('mkread').addEventListener('click',()=>{if(cur!=null)setRead(E[cur],!isRead(E[cur]))});
+function notePage(pg){if(cur==null||!document.body.classList.contains('reading'))return;const e=E[cur],rg=epRange(e);if(!rg||isRead(e))return;if(pg<rg[0]||pg>rg[1])return;
+  const k=e.file;(seen[k]=seen[k]||new Set()).add(pg);if(seen[k].size>=rg[1]-rg[0]+1)setRead(e,true)}
+au.addEventListener('loadstart',drawMk);drawMk();
+let lastBadge=0;au.addEventListener('timeupdate',()=>{if(Date.now()-lastBadge>15000){lastBadge=Date.now();refreshBadges()}});
+au.addEventListener('ended',()=>setTimeout(refreshBadges,50));
+
+// new-episode alerts (web push)
+const VAPID='BKaSmJRHigfaBIX7bnABM2pH-i9wTagKUDAcKOTanHRSUCvMDSx_mi5AvTgEsg5NbioEv3sPfAgOSjRy2S3t7Hk';
+const al=$('alerts');
+function b64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);const r=atob(s);return Uint8Array.from(r,c=>c.charCodeAt(0))}
+async function drawAlerts(){if(!('PushManager' in window)||!('serviceWorker' in navigator)){al.textContent='Alerts need the installed app';al.disabled=true;return}
+  const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();
+  al.textContent=Notification.permission==='denied'?'Alerts blocked in settings':sub?'Alerts on (tap to turn off)':'Turn on new-episode alerts'}
+al.addEventListener('click',async()=>{try{const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+  if(sub){await sub.unsubscribe();return drawAlerts()}
+  const perm=await Notification.requestPermission();if(perm!=='granted')return drawAlerts();
+  al.textContent='Turning on...';sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)});
+  await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(sub)});
+  reg.showNotification('Market Griot alerts are on',{body:'You will get a heads-up when a new episode lands.',icon:'/icons/icon-192.png',tag:'mg-on'})}catch(x){al.textContent='Could not turn on alerts'}drawAlerts()});
+drawAlerts();
 // offline saving
 const sv=$('save');
 async function saved(f){try{const c=await caches.open('im-audio');return !!(await c.match(f))}catch(e){return false}}

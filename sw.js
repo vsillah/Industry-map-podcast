@@ -1,5 +1,5 @@
 // App shell cache + offline audio (saved by the user) with Range support.
-const SHELL='im-shell-v5', ASSETS=['/','/index.html','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png'];
+const SHELL='im-shell-v6', ASSETS=['/','/index.html','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(ASSETS)));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 async function audio(req){
@@ -18,3 +18,8 @@ self.addEventListener('fetch',e=>{
   if(e.request.mode==='navigate') return e.respondWith(fetch(e.request).then(r=>{const k=r.clone();caches.open(SHELL).then(c=>c.put('/index.html',k));return r}).catch(()=>caches.match('/index.html')));
   e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));
 });
+
+self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(x){d={body:e.data&&e.data.text()}}
+  e.waitUntil(self.registration.showNotification(d.title||'Market Griot',{body:d.body||'A new episode is ready.',icon:'/icons/icon-192.png',badge:'/icons/icon-192.png',data:{url:d.url||'/'},tag:'mg-new'}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();const url=new URL((e.notification.data&&e.notification.data.url)||'/',location.origin).href;
+  e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(ws=>{for(const w of ws){if(w.url.startsWith(location.origin)){w.focus();return w.navigate(url)}}return clients.openWindow(url)}))});
