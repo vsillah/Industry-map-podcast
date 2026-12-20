@@ -82,7 +82,7 @@ h3.sec{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:upperc
 #rtitle{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chip{cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border:2px solid var(--ink);background:none;border-radius:18px;font-size:14px;font-weight:700;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#pgs{padding:10px 0;overflow-x:auto}
+#pgs{padding:10px 0 70px;overflow-x:auto}
 #pgs img{display:block;width:calc(min(100%,900px) * var(--z,1));max-width:none;height:auto;margin:0 auto 10px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
 html[data-theme=dark] #pgs img{filter:invert(.92) hue-rotate(180deg);background:#000}
 @media(prefers-color-scheme:dark){html:not([data-theme=light]) #pgs img{filter:invert(.92) hue-rotate(180deg);background:#000}}
@@ -122,6 +122,12 @@ body.menu #scrim{opacity:1;pointer-events:auto}body.menu #sheet{transform:none}
 .row[aria-checked=true] .sw{background:var(--red)}.row[aria-checked=true] .sw::after{left:21px}
 #sheet p.note{color:var(--grey);font-size:13px;margin:14px 0 0}
 @media (prefers-reduced-motion:reduce){#sheet,#scrim{transition:none}}
+#here{position:fixed;left:0;right:0;bottom:calc(var(--nav) + var(--mini) + env(safe-area-inset-bottom) + 10px);z-index:19;display:none;justify-content:center;gap:6px;padding:0 10px;flex-wrap:nowrap;pointer-events:none}
+body.reading-v #here.has{display:flex}
+#here button{pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0;max-width:100%;min-height:44px;padding:6px 14px 6px 10px;font-size:13px!important;border:0;border-radius:22px;background:var(--red);color:#fff;font-weight:700;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#here button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#here button svg{fill:#fff;stroke:none;width:20px;height:20px}
+#here button.cur{background:var(--ink);color:var(--bg)}#here button.cur svg{fill:var(--bg)}
 </style></head><body>
 
 <header id="top"><div class="wrap">
@@ -165,6 +171,7 @@ body.menu #scrim{opacity:1;pointer-events:auto}body.menu #sheet{transform:none}
 </div></section>
 </main>
 
+<div id="here" aria-live="polite"></div>
 <div id="mini" aria-label="Now playing"><div class="bar"><i id="mbar"></i></div><div class="wrap">
   <button class="info" id="minfo" aria-label="Open player"><b id="mtitle"></b><span id="mch"></span></button>
   <button class="icon" id="mb15" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg></button>
@@ -217,7 +224,8 @@ let view='listen';
 function show(v,push){if(v===view)return;view=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===v)));
   body.classList.toggle('mini',v!=='listen'&&cur!=null);
-  if(v==='read'){buildPages();setTimeout(()=>toChPage(false),30)}
+  body.classList.toggle('reading-v',v==='read');
+  if(v==='read'){buildPages();setTimeout(()=>{toChPage(false);drawHere(true)},60)}
   if(v==='eps')drawNav();
   if(v==='listen')drawListen();
   scrollTo(0,v==='read'?scrollY:0);
@@ -265,7 +273,7 @@ $('ch').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)
 au.addEventListener('loadedmetadata',drawTime);
 let lastCh=-1,lastSave=0,lastBadge=0;
 au.addEventListener('timeupdate',()=>{if(cur==null)return;drawTime();const k=chIdx();
-  if(k!==lastCh){lastCh=k;drawListen();drawMini();if(view==='read'&&follow)toChPage(true)}
+  if(k!==lastCh){lastCh=k;drawListen();drawMini();if(view==='read'){if(follow)toChPage(true);setTimeout(()=>drawHere(true),600)}}
   if(Math.abs(au.currentTime-lastSave)>5){lastSave=au.currentTime;store.set('pos-'+E[cur].file,au.currentTime)}
   if(Date.now()-lastBadge>15000){lastBadge=Date.now();$('hbd').innerHTML=badges(E[cur])}});
 au.addEventListener('ended',()=>{store.set('pos-'+E[cur].file,0);store.set('done-'+E[cur].file,true);$('hbd').innerHTML=badges(E[cur]);if(cur+1<E.length&&E[cur+1].series===E[cur].series)load(cur+1,true)});
@@ -308,6 +316,25 @@ function setRead(e,v){store.set('read-'+e.file,v);drawMk();$('hbd').innerHTML=ba
 $('mkread').addEventListener('click',()=>{if(cur!=null)setRead(E[cur],!isRead(E[cur]))});
 function notePage(pg){if(cur==null||view!=='read')return;const e=E[cur],rg=epRange(e);if(!rg||isRead(e)||pg<rg[0]||pg>rg[1])return;(seen[e.file]=seen[e.file]||new Set()).add(pg);if(seen[e.file].size>=rg[1]-rg[0]+1)setRead(e,true)}
 
+
+/* ---------- page -> audio: play from the page you're looking at ---------- */
+function chaptersFor(pg){const out=[];const add=(i,j)=>{if(!out.some(o=>o.i===i&&o.j===j))out.push({i,j})};
+  const order=[cur,...E.map((e,i)=>i).filter(i=>i!==cur)].filter(i=>i!=null);
+  for(const i of order){E[i].ch.forEach((c,j)=>{if(c.page===pg)add(i,j)});if(out.length)return out}
+  for(const i of order){const rg=epRange(E[i]);if(rg&&pg>=rg[0]&&pg<=rg[1]){let best=-1;E[i].ch.forEach((c,j)=>{if(c.page&&c.page<=pg&&(best<0||c.page>=E[i].ch[best].page))best=j});if(best>=0){add(i,best);return out}}}
+  return out}
+let herePg=-1;
+function drawHere(force){const h=$('here');if(view!=='read'||!built){h.classList.remove('has');return}
+  const pg=curPage();if(pg===herePg&&!force)return;herePg=pg;const cs=chaptersFor(pg);
+  const k=cur!=null?chIdx():-1;
+  h.innerHTML=cs.slice(0,3).map(o=>{const e=E[o.i],c=e.ch[o.j],playing=o.i===cur&&o.j===k&&!au.paused;
+    return `<button data-i="${o.i}" data-j="${o.j}" class="${playing?'cur':''}" aria-label="Listen from ${esc(c.title)}${o.i!==cur?', '+esc(e.title):''}"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>${playing?'Playing: ':''}${esc(c.title)}${o.i!==cur?' \u00b7 '+esc(e.title):''}</span></button>`}).join('');
+  h.classList.toggle('has',cs.length>0)}
+$('here').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const i=+b.dataset.i,j=+b.dataset.j;
+  const go=()=>{au.currentTime=E[i].ch[j].start;au.play().catch(()=>{});lastCh=j;drawListen();drawMini();drawHere(true)};
+  if(i!==cur){load(i,false);au.addEventListener('loadedmetadata',()=>setTimeout(go,0),{once:true})}else go()});
+let hereRaf=0;addEventListener('scroll',()=>{if(view!=='read')return;cancelAnimationFrame(hereRaf);hereRaf=requestAnimationFrame(()=>drawHere(false))},{passive:true});
+['play','pause'].forEach(t=>au.addEventListener(t,()=>drawHere(true)));
 /* ---------- offline ---------- */
 async function saved(f){try{return !!(await (await caches.open('im-audio')).match(f))}catch(e){return false}}
 async function drawSave(){if(cur==null)return;const s=await saved(E[cur].file);$('save').setAttribute('aria-pressed',String(s));$('save').querySelector('span').textContent=s?'Saved offline':'Save offline'}
