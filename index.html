@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Industry Map</title>
+<title>Market Griot</title>
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#ffffff"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
 <meta name="claude:search" content="A podcast player for a two-host audio series that walks through the eleven GICS market sectors for case interview prep. Pick an episode, play it, change speed, and tap a chapter to jump to a section such as how the money flows, history or the practice case. Styled like a stark transit timetable with big episode numbers and red accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
@@ -38,7 +38,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 #ch .cur .ts{color:var(--red)}
 .note{color:var(--grey);font-size:14px;margin-top:14px}
 </style></head><body>
-<header><h1>Industry Map</h1><p>Your podcast library for the GICS industry landscape. Weekly all-sector updates land at the top every Sunday evening, with the sector deep dives below. Tap a chapter to jump straight to it.</p></header>
+<header><h1>Market Griot</h1><p>Your podcast library for the GICS industry landscape. Weekly all-sector updates land at the top every Sunday evening, with the sector deep dives below. Tap a chapter to jump straight to it.</p></header>
 <main>
 <ul id="list"></ul>
 <section id="now"><div class="big" id="bn">00</div><h2 id="ttl">Pick an episode</h2>
@@ -71,7 +71,7 @@ function load(i,play){
   const pos=store.get('pos-'+e.file,0);
   au.addEventListener('loadedmetadata',()=>{if(pos&&pos<e.dur-10)au.currentTime=pos;au.playbackRate=speed},{once:true});
   store.set('lastf',e.file);
-  if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:e.title,artist:'Industry Map',album:'Industry Map: commute edition'});
+  if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:e.title,artist:'Market Griot',album:'Market Griot'});
     navigator.mediaSession.setActionHandler('nexttrack',nextCh);navigator.mediaSession.setActionHandler('previoustrack',()=>{au.currentTime=Math.max(0,au.currentTime-15)})}
   if(play)au.play().catch(()=>{});
 }
