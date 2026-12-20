@@ -128,6 +128,7 @@ body.reading-v #here.has{display:flex}
 #here button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #here button svg{fill:#fff;stroke:none;width:20px;height:20px}
 #here button.cur{background:var(--ink);color:var(--bg)}#here button.cur svg{fill:var(--bg)}
+#upnext{margin:-8px 0 18px}#upnext .row{border-top:1px solid var(--line)}#upsub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style></head><body>
 
 <header id="top"><div class="wrap">
@@ -151,6 +152,7 @@ body.reading-v #here.has{display:flex}
     <button class="pri" id="goread"><svg viewBox="0 0 24 24"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>Read along</button>
     <button id="save" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg><span>Save offline</span></button>
   </div>
+  <div id="upnext"><button class="row" id="autoplay" role="switch" aria-checked="true"><span class="txt"><span>Autoplay</span><small id="upsub">Up next: </small></span><span class="sw"></span></button></div>
   <h3 class="sec">Chapters</h3>
   <ul id="ch"></ul>
 </div></section>
@@ -276,7 +278,7 @@ au.addEventListener('timeupdate',()=>{if(cur==null)return;drawTime();const k=chI
   if(k!==lastCh){lastCh=k;drawListen();drawMini();if(view==='read'){if(follow)toChPage(true);setTimeout(()=>drawHere(true),600)}}
   if(Math.abs(au.currentTime-lastSave)>5){lastSave=au.currentTime;store.set('pos-'+E[cur].file,au.currentTime)}
   if(Date.now()-lastBadge>15000){lastBadge=Date.now();$('hbd').innerHTML=badges(E[cur])}});
-au.addEventListener('ended',()=>{store.set('pos-'+E[cur].file,0);store.set('done-'+E[cur].file,true);$('hbd').innerHTML=badges(E[cur]);if(cur+1<E.length&&E[cur+1].series===E[cur].series)load(cur+1,true)});
+au.addEventListener('ended',()=>{store.set('pos-'+E[cur].file,0);store.set('done-'+E[cur].file,true);$('hbd').innerHTML=badges(E[cur]);const n=nextUp();if(auto&&n!=null){store.set('pos-'+E[n].file,0);load(n,true)}else drawUp()});
 
 /* ---------- episodes ---------- */
 const SER=[...new Set(E.map(e=>e.series))];
@@ -363,8 +365,16 @@ $('alerts').addEventListener('click',async()=>{try{const reg=await navigator.ser
   await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(sub)});
   reg.showNotification('Market Griot alerts are on',{body:'You\'ll get a heads-up when a new episode lands.',icon:'/icons/icon-192.png',tag:'mg-on'});drawAlerts()}catch(x){drawAlerts('Could not turn on alerts. Try again from the installed app.')}});
 
+
+/* ---------- autoplay: keep playing through the list ---------- */
+let auto=store.get('autoplay',true);
+function nextUp(){if(cur==null)return null;for(let k=1;k<E.length;k++){const i=(cur+k)%E.length;if(heardPct(E[i])<95)return i}return null}
+function drawUp(){const n=nextUp();$('autoplay').setAttribute('aria-checked',String(auto));
+  $('upsub').textContent=auto?(n!=null?'Up next: '+tagOf(E[n])+' \u00b7 '+E[n].title:'You\'re caught up. Nothing unheard left'):'Off. Playback stops at the end of each episode'}
+$('autoplay').addEventListener('click',()=>{auto=!auto;store.set('autoplay',auto);drawUp()});
+au.addEventListener('loadstart',drawUp);
 /* ---------- start ---------- */
-drawPlay();
+drawPlay();drawUp();
 {const h=location.hash.slice(1),hi=h?E.findIndex(e=>e.file.includes('/'+h+'.mp3')):-1,lf=store.get('lastf',null),li=E.findIndex(e=>e.file===lf);if(E.length)load(hi>=0?hi:li<0?0:li,false)}
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
