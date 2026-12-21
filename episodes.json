@@ -4,7 +4,7 @@
   "n": 0,
   "file": "audio/00-intro.mp3",
   "title": "How to use the map, and the six shocks",
-  "dur": 484,
+  "dur": 551,
   "ch": [
    {
     "title": "Welcome",
@@ -42,21 +42,26 @@
     "page": 7
    },
    {
-    "title": "SIT and the three books",
+    "title": "The world by region",
     "start": 380.57,
+    "page": 9
+   },
+   {
+    "title": "SIT and the three books",
+    "start": 446.8,
     "page": 8
    }
   ],
   "released": "2026-12-20",
   "pdf_page": 1,
-  "v": 3
+  "v": 4
  },
  {
   "series": "Sector deep dives",
   "n": 1,
   "file": "audio/01-energy.mp3",
   "title": "Energy",
-  "dur": 470,
+  "dur": 521,
   "ch": [
    {
     "title": "Overview",
@@ -94,26 +99,31 @@
     "page": 14
    },
    {
-    "title": "Through your books",
+    "title": "The US and the world",
     "start": 378.82,
+    "page": 14
+   },
+   {
+    "title": "Through your books",
+    "start": 430.52,
     "page": 15
    },
    {
     "title": "Case practice",
-    "start": 425.03,
+    "start": 476.73,
     "page": 15
    }
   ],
   "released": "2026-12-20",
   "pdf_page": 10,
-  "v": 3
+  "v": 4
  },
  {
   "series": "Sector deep dives",
   "n": 2,
   "file": "audio/02-materials.mp3",
   "title": "Materials",
-  "dur": 435,
+  "dur": 481,
   "ch": [
    {
     "title": "Overview",
@@ -151,26 +161,31 @@
     "page": 19
    },
    {
-    "title": "Through your books",
+    "title": "The US and the world",
     "start": 347.66,
+    "page": 19
+   },
+   {
+    "title": "Through your books",
+    "start": 393.79,
     "page": 20
    },
    {
     "title": "Case practice",
-    "start": 391.35,
+    "start": 437.48,
     "page": 20
    }
   ],
   "released": "2026-12-20",
   "pdf_page": 15,
-  "v": 3
+  "v": 4
  },
  {
   "series": "Sector deep dives",
   "n": 3,
   "file": "audio/03-industrials.mp3",
   "title": "Industrials",
-  "dur": 414,
+  "dur": 456,
   "ch": [
    {
     "title": "Overview",
@@ -208,26 +223,31 @@
     "page": 24
    },
    {
-    "title": "Through your books",
+    "title": "The US and the world",
     "start": 330.31,
+    "page": 24
+   },
+   {
+    "title": "Through your books",
+    "start": 371.85,
     "page": 25
    },
    {
     "title": "Case practice",
-    "start": 371.67,
+    "start": 413.21,
     "page": 25
    }
   ],
   "released": "2026-12-20",
   "pdf_page": 20,
-  "v": 3
+  "v": 4
  },
  {
   "series": "Sector deep dives",
   "n": 4,
   "file": "audio/04-consumer-discretionary.mp3",
   "title": "Consumer Discretionary",
-  "dur": 428,
+  "dur": 474,
   "ch": [
    {
     "title": "Overview",
@@ -265,26 +285,31 @@
     "page": 29
    },
    {
-    "title": "Through your books",
+    "title": "The US and the world",
     "start": 343.72,
+    "page": 29
+   },
+   {
+    "title": "Through your books",
+    "start": 390.57,
     "page": 30
    },
    {
     "title": "Case practice",
-    "start": 385.3,
+    "start": 432.15,
     "page": 30
    }
   ],
   "released": "2026-12-20",
   "pdf_page": 25,
-  "v": 3
+  "v": 4
  },
  {
   "series": "Sector deep dives",
   "n": 5,
   "file": "audio/05-consumer-staples.mp3",
   "title": "Consumer Staples",
-  "dur": 397,
+  "dur": 441,
   "ch": [
    {
     "title": "Overview",
@@ -322,26 +347,31 @@
     "page": 34
    },
    {
-    "title": "Through your books",
+    "title": "The US and the world",
     "start": 306.11,
+    "page": 34
+   },
+   {
+    "title": "Through your books",
+    "start": 349.68,
     "page": 35
    },
    {
     "title": "Case practice",
-    "start": 351.93,
+    "start": 395.5,
     "page": 35
    }
   ],
   "released": "2026-12-20",
   "pdf_page": 30,
-  "v": 3
+  "v": 4
  },
  {
   "series": "Sector deep dives",
   "n": 6,
   "file": "audio/06-health-care.mp3",
   "title": "Health Care",
-  "dur": 454,
+  "dur": 502,
   "ch": [
    {
     "title": "Overview",
@@ -379,26 +409,31 @@
     "page": 39
    },
    {
-    "title": "Through your books",
+    "title": "The US and the world",
     "start": 354.94,
+    "page": 39
+   },
+   {
+    "title": "Through your books",
+    "start": 403.33,
     "page": 40
    },
    {
     "title": "Case practice",
-    "start": 396.6,
+    "start": 444.99,
     "page": 40
    }
   ],
   "released": "2026-12-20",
   "pdf_page": 35,
-  "v": 3
+  "v": 4
  },
  {
   "series": "Sector deep dives",
   "n": 7,
   "file": "audio/07-financials.mp3",
   "title": "Financials",
-  "dur": 469,
+  "dur": 514,
   "ch": [
    {
     "title": "Overview",
@@ -436,26 +471,31 @@
     "page": 44
    },
    {
-    "title": "Through your books",
+    "title": "The US and the world",
     "start": 374.5,
+    "page": 44
+   },
+   {
+    "title": "Through your books",
+    "start": 419.95,
     "page": 45
    },
    {
     "title": "Case practice",
-    "start": 416.87,
+    "start": 462.32,
     "page": 45
    }
   ],
   "released": "2026-12-20",
   "pdf_page": 40,
-  "v": 3
+  "v": 4
  },
  {
   "series": "Sector deep dives",
   "n": 8,
   "file": "audio/08-information-technology.mp3",
   "title": "Information Technology",
-  "dur": 451,
+  "dur": 490,
   "ch": [
    {
     "title": "Overview",
@@ -493,26 +533,31 @@
     "page": 49
    },
    {
-    "title": "Through your books",
+    "title": "The US and the world",
     "start": 357.99,
+    "page": 49
+   },
+   {
+    "title": "Through your books",
+    "start": 397.08,
     "page": 50
    },
    {
     "title": "Case practice",
-    "start": 402.9,
+    "start": 441.99,
     "page": 50
    }
   ],
   "released": "2026-12-20",
   "pdf_page": 46,
-  "v": 3
+  "v": 4
  },
  {
   "series": "Sector deep dives",
   "n": 9,
   "file": "audio/09-communication-services.mp3",
   "title": "Communication Services",
-  "dur": 405,
+  "dur": 445,
   "ch": [
    {
     "title": "Overview",
@@ -550,26 +595,31 @@
     "page": 54
    },
    {
-    "title": "Through your books",
+    "title": "The US and the world",
     "start": 314.47,
+    "page": 54
+   },
+   {
+    "title": "Through your books",
+    "start": 354.37,
     "page": 55
    },
    {
     "title": "Case practice",
-    "start": 360.7,
+    "start": 400.6,
     "page": 55
    }
   ],
   "released": "2026-12-20",
   "pdf_page": 50,
-  "v": 3
+  "v": 4
  },
  {
   "series": "Sector deep dives",
   "n": 10,
   "file": "audio/10-utilities.mp3",
   "title": "Utilities",
-  "dur": 407,
+  "dur": 444,
   "ch": [
    {
     "title": "Overview",
@@ -607,26 +657,31 @@
     "page": 59
    },
    {
-    "title": "Through your books",
+    "title": "The US and the world",
     "start": 322.79,
+    "page": 59
+   },
+   {
+    "title": "Through your books",
+    "start": 359.62,
     "page": 60
    },
    {
     "title": "Case practice",
-    "start": 364.33,
+    "start": 401.16,
     "page": 60
    }
   ],
   "released": "2026-12-20",
   "pdf_page": 55,
-  "v": 3
+  "v": 4
  },
  {
   "series": "Sector deep dives",
   "n": 11,
   "file": "audio/11-real-estate.mp3",
   "title": "Real Estate",
-  "dur": 400,
+  "dur": 440,
   "ch": [
    {
     "title": "Overview",
@@ -664,19 +719,24 @@
     "page": 64
    },
    {
-    "title": "Through your books",
+    "title": "The US and the world",
     "start": 305.19,
+    "page": 64
+   },
+   {
+    "title": "Through your books",
+    "start": 344.73,
     "page": 65
    },
    {
     "title": "Case practice",
-    "start": 347.47,
+    "start": 387.01,
     "page": 65
    }
   ],
   "released": "2026-12-20",
   "pdf_page": 60,
-  "v": 3
+  "v": 4
  },
  {
   "series": "Sector deep dives",
@@ -729,6 +789,58 @@
   "released": "2026-12-20",
   "pdf_page": 69,
   "v": 2
+ },
+ {
+  "series": "Sector deep dives",
+  "n": 13,
+  "file": "audio/13-nonprofits.mp3",
+  "title": "Nonprofits",
+  "dur": 363,
+  "released": "2026-12-21",
+  "pdf_page": 65,
+  "v": 1,
+  "ch": [
+   {
+    "title": "Overview",
+    "start": 0,
+    "page": 65
+   },
+   {
+    "title": "How the money flows",
+    "start": 46.8,
+    "page": 66
+   },
+   {
+    "title": "Where donations go",
+    "start": 86.03,
+    "page": 66
+   },
+   {
+    "title": "What helps and what hurts",
+    "start": 119.8,
+    "page": 67
+   },
+   {
+    "title": "How we got here",
+    "start": 156.41,
+    "page": 67
+   },
+   {
+    "title": "The US and the world",
+    "start": 196.17,
+    "page": 68
+   },
+   {
+    "title": "Your nonprofit stories",
+    "start": 243.68,
+    "page": 68
+   },
+   {
+    "title": "Case practice",
+    "start": 303.32,
+    "page": 66
+   }
+  ]
  },
  {
   "series": "Weekly updates",
