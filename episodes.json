@@ -1,1 +1,819 @@
-[{"series": "Sector deep dives", "n": 0, "file": "audio/00-intro.mp3", "title": "How to use the map, and the six shocks", "dur": 386, "ch": [{"title": "Welcome", "start": 0, "page": 1}, {"title": "How GICS is changing", "start": 51.41, "page": 2}, {"title": "Sector weights", "start": 86.24, "page": 3}, {"title": "The five case questions", "start": 106.87, "page": 3}, {"title": "Concentration and risk dials", "start": 128.45, "page": 4}, {"title": "The six shocks", "start": 190.16, "page": 6}, {"title": "The 55 business models bucket", "start": 314.01, "page": 7}], "released": "2026-12-20", "pdf_page": 1, "v": 2}, {"series": "Sector deep dives", "n": 1, "file": "audio/01-energy.mp3", "title": "Energy", "dur": 365, "ch": [{"title": "Overview", "start": 0, "page": 10}, {"title": "How the money flows", "start": 39.92, "page": 11}, {"title": "What helps and what hurts", "start": 126.11, "page": 11}, {"title": "How we got here", "start": 168.8, "page": 12}, {"title": "Customers and unmet needs", "start": 224.39, "page": 13}, {"title": "Business models", "start": 265.25, "page": 13}, {"title": "Case practice", "start": 320.07, "page": 15}], "released": "2026-12-20", "pdf_page": 10, "v": 2}, {"series": "Sector deep dives", "n": 2, "file": "audio/02-materials.mp3", "title": "Materials", "dur": 347, "ch": [{"title": "Overview", "start": 0, "page": 15}, {"title": "How the money flows", "start": 24.24, "page": 16}, {"title": "What helps and what hurts", "start": 114.18, "page": 16}, {"title": "How we got here", "start": 148.29, "page": 17}, {"title": "Customers and unmet needs", "start": 221.13, "page": 18}, {"title": "Business models", "start": 256.22, "page": 18}, {"title": "Case practice", "start": 303.84, "page": 20}], "released": "2026-12-20", "pdf_page": 15, "v": 2}, {"series": "Sector deep dives", "n": 3, "file": "audio/03-industrials.mp3", "title": "Industrials", "dur": 329, "ch": [{"title": "Overview", "start": 0, "page": 20}, {"title": "How the money flows", "start": 26.78, "page": 21}, {"title": "What helps and what hurts", "start": 113.54, "page": 21}, {"title": "How we got here", "start": 147.53, "page": 22}, {"title": "Customers and unmet needs", "start": 208.57, "page": 23}, {"title": "Business models", "start": 241.74, "page": 23}, {"title": "Case practice", "start": 286.6, "page": 25}], "released": "2026-12-20", "pdf_page": 20, "v": 2}, {"series": "Sector deep dives", "n": 4, "file": "audio/04-consumer-discretionary.mp3", "title": "Consumer Discretionary", "dur": 344, "ch": [{"title": "Overview", "start": 0, "page": 25}, {"title": "How the money flows", "start": 33.8, "page": 26}, {"title": "What helps and what hurts", "start": 117.21, "page": 26}, {"title": "How we got here", "start": 153.75, "page": 27}, {"title": "Customers and unmet needs", "start": 221.98, "page": 28}, {"title": "Business models", "start": 258.27, "page": 28}, {"title": "Case practice", "start": 301.7, "page": 30}], "released": "2026-12-20", "pdf_page": 25, "v": 2}, {"series": "Sector deep dives", "n": 5, "file": "audio/05-consumer-staples.mp3", "title": "Consumer Staples", "dur": 309, "ch": [{"title": "Overview", "start": 0, "page": 30}, {"title": "How the money flows", "start": 29.79, "page": 31}, {"title": "What helps and what hurts", "start": 93.67, "page": 31}, {"title": "How we got here", "start": 126.74, "page": 32}, {"title": "Customers and unmet needs", "start": 198.25, "page": 33}, {"title": "Business models", "start": 221.97, "page": 33}, {"title": "Case practice", "start": 263.42, "page": 35}], "released": "2026-12-20", "pdf_page": 30, "v": 2}, {"series": "Sector deep dives", "n": 6, "file": "audio/06-health-care.mp3", "title": "Health Care", "dur": 371, "ch": [{"title": "Overview", "start": 0, "page": 35}, {"title": "How the money flows", "start": 36.47, "page": 36}, {"title": "What helps and what hurts", "start": 130.06, "page": 36}, {"title": "How we got here", "start": 174.41, "page": 37}, {"title": "Customers and unmet needs", "start": 232.51, "page": 38}, {"title": "Business models", "start": 264.57, "page": 38}, {"title": "Case practice", "start": 313.02, "page": 40}], "released": "2026-12-20", "pdf_page": 35, "v": 2}, {"series": "Sector deep dives", "n": 7, "file": "audio/07-financials.mp3", "title": "Financials", "dur": 381, "ch": [{"title": "Overview", "start": 0, "page": 40}, {"title": "How the money flows", "start": 39.57, "page": 41}, {"title": "What helps and what hurts", "start": 137.34, "page": 42}, {"title": "How we got here", "start": 180.28, "page": 42}, {"title": "Customers and unmet needs", "start": 245.52, "page": 43}, {"title": "Business models", "start": 284.2, "page": 43}, {"title": "Case practice", "start": 329.19, "page": 45}], "released": "2026-12-20", "pdf_page": 40, "v": 2}, {"series": "Sector deep dives", "n": 8, "file": "audio/08-information-technology.mp3", "title": "Information Technology", "dur": 365, "ch": [{"title": "Overview", "start": 0, "page": 46}, {"title": "How the money flows", "start": 44.2, "page": 46}, {"title": "What helps and what hurts", "start": 136.38, "page": 47}, {"title": "How we got here", "start": 176.18, "page": 47}, {"title": "Customers and unmet needs", "start": 238.35, "page": 48}, {"title": "Business models", "start": 270.99, "page": 48}, {"title": "Case practice", "start": 316.67, "page": 50}], "released": "2026-12-20", "pdf_page": 46, "v": 2}, {"series": "Sector deep dives", "n": 9, "file": "audio/09-communication-services.mp3", "title": "Communication Services", "dur": 316, "ch": [{"title": "Overview", "start": 0, "page": 50}, {"title": "How the money flows", "start": 32.14, "page": 51}, {"title": "What helps and what hurts", "start": 100.59, "page": 51}, {"title": "How we got here", "start": 132.95, "page": 52}, {"title": "Customers and unmet needs", "start": 202.46, "page": 53}, {"title": "Business models", "start": 229.31, "page": 53}, {"title": "Case practice", "start": 272.28, "page": 55}], "released": "2026-12-20", "pdf_page": 50, "v": 2}, {"series": "Sector deep dives", "n": 10, "file": "audio/10-utilities.mp3", "title": "Utilities", "dur": 323, "ch": [{"title": "Overview", "start": 0, "page": 55}, {"title": "How the money flows", "start": 29.98, "page": 56}, {"title": "What helps and what hurts", "start": 95.55, "page": 56}, {"title": "How we got here", "start": 135.98, "page": 57}, {"title": "Customers and unmet needs", "start": 202.93, "page": 58}, {"title": "Business models", "start": 235.78, "page": 58}, {"title": "Case practice", "start": 279.64, "page": 60}], "released": "2026-12-20", "pdf_page": 55, "v": 2}, {"series": "Sector deep dives", "n": 11, "file": "audio/11-real-estate.mp3", "title": "Real Estate", "dur": 317, "ch": [{"title": "Overview", "start": 0, "page": 60}, {"title": "How the money flows", "start": 29.09, "page": 61}, {"title": "What helps and what hurts", "start": 92.37, "page": 61}, {"title": "How we got here", "start": 130.77, "page": 62}, {"title": "Customers and unmet needs", "start": 197.12, "page": 63}, {"title": "Business models", "start": 220.18, "page": 63}, {"title": "Case practice", "start": 263.53, "page": 65}], "released": "2026-12-20", "pdf_page": 60, "v": 2}, {"series": "Sector deep dives", "n": 12, "file": "audio/12-cross-sector.mp3", "title": "Cross-sector themes and where operating model work is needed", "dur": 219, "ch": [{"title": "Welcome", "start": 0, "page": 69}, {"title": "A I and agentic A I", "start": 26.37, "page": 70}, {"title": "Mergers and breakups", "start": 53.37, "page": 70}, {"title": "Tariffs and reshoring", "start": 79.05, "page": 70}, {"title": "Regulatory swings", "start": 96.85, "page": 70}, {"title": "Private markets and wealth", "start": 117.11, "page": 70}, {"title": "Health and demographics", "start": 141.38, "page": 70}, {"title": "Where your experience lands", "start": 166.06, "page": 71}], "released": "2026-12-20", "pdf_page": 69, "v": 2}, {"series": "Weekly updates", "tag": "Wk", "n": 1, "date_sort": 20261218, "released": "2026-12-20", "file": "audio/weekly-20261218.mp3", "title": "Week of Dec 14 to 18, 2026", "dur": 552, "ch": [{"title": "Cold open", "start": 0, "page": 6}, {"title": "Macro backdrop", "start": 41.91, "page": 3}, {"title": "Information Technology", "start": 90.82, "page": 46}, {"title": "Consumer Discretionary", "start": 142.45, "page": 25}, {"title": "Communication Services", "start": 184.46, "page": 50}, {"title": "Financials", "start": 209.23, "page": 40}, {"title": "Industrials", "start": 263.03, "page": 20}, {"title": "Energy", "start": 291.51, "page": 10}, {"title": "Utilities", "start": 324.39, "page": 55}, {"title": "Real Estate", "start": 349.96, "page": 60}, {"title": "Consumer Staples", "start": 376.35, "page": 30}, {"title": "Health Care", "start": 404.4, "page": 35}, {"title": "Materials", "start": 452.11, "page": 15}, {"title": "Talking points", "start": 474.66}, {"title": "What to watch", "start": 517.33}], "v": 2}]
+[
+ {
+  "series": "Sector deep dives",
+  "n": 0,
+  "file": "audio/00-intro.mp3",
+  "title": "How to use the map, and the six shocks",
+  "dur": 484,
+  "ch": [
+   {
+    "title": "Welcome",
+    "start": 0,
+    "page": 1
+   },
+   {
+    "title": "How GICS is changing",
+    "start": 53.86,
+    "page": 2
+   },
+   {
+    "title": "Sector weights",
+    "start": 88.69,
+    "page": 3
+   },
+   {
+    "title": "The five case questions",
+    "start": 109.33,
+    "page": 3
+   },
+   {
+    "title": "Concentration and risk dials",
+    "start": 130.9,
+    "page": 4
+   },
+   {
+    "title": "The six shocks",
+    "start": 192.62,
+    "page": 6
+   },
+   {
+    "title": "The 55 business models bucket",
+    "start": 316.46,
+    "page": 7
+   },
+   {
+    "title": "SIT and the three books",
+    "start": 380.57,
+    "page": 8
+   }
+  ],
+  "released": "2026-12-20",
+  "pdf_page": 1,
+  "v": 3
+ },
+ {
+  "series": "Sector deep dives",
+  "n": 1,
+  "file": "audio/01-energy.mp3",
+  "title": "Energy",
+  "dur": 470,
+  "ch": [
+   {
+    "title": "Overview",
+    "start": 0,
+    "page": 10
+   },
+   {
+    "title": "How the money flows",
+    "start": 39.92,
+    "page": 11
+   },
+   {
+    "title": "What helps and what hurts",
+    "start": 126.11,
+    "page": 11
+   },
+   {
+    "title": "How we got here",
+    "start": 168.8,
+    "page": 12
+   },
+   {
+    "title": "Customers and unmet needs",
+    "start": 224.39,
+    "page": 13
+   },
+   {
+    "title": "Business models",
+    "start": 265.25,
+    "page": 13
+   },
+   {
+    "title": "SIT moves",
+    "start": 320.07,
+    "page": 14
+   },
+   {
+    "title": "Through your books",
+    "start": 378.82,
+    "page": 15
+   },
+   {
+    "title": "Case practice",
+    "start": 425.03,
+    "page": 15
+   }
+  ],
+  "released": "2026-12-20",
+  "pdf_page": 10,
+  "v": 3
+ },
+ {
+  "series": "Sector deep dives",
+  "n": 2,
+  "file": "audio/02-materials.mp3",
+  "title": "Materials",
+  "dur": 435,
+  "ch": [
+   {
+    "title": "Overview",
+    "start": 0,
+    "page": 15
+   },
+   {
+    "title": "How the money flows",
+    "start": 24.24,
+    "page": 16
+   },
+   {
+    "title": "What helps and what hurts",
+    "start": 114.18,
+    "page": 16
+   },
+   {
+    "title": "How we got here",
+    "start": 148.29,
+    "page": 17
+   },
+   {
+    "title": "Customers and unmet needs",
+    "start": 221.13,
+    "page": 18
+   },
+   {
+    "title": "Business models",
+    "start": 256.22,
+    "page": 18
+   },
+   {
+    "title": "SIT moves",
+    "start": 303.84,
+    "page": 19
+   },
+   {
+    "title": "Through your books",
+    "start": 347.66,
+    "page": 20
+   },
+   {
+    "title": "Case practice",
+    "start": 391.35,
+    "page": 20
+   }
+  ],
+  "released": "2026-12-20",
+  "pdf_page": 15,
+  "v": 3
+ },
+ {
+  "series": "Sector deep dives",
+  "n": 3,
+  "file": "audio/03-industrials.mp3",
+  "title": "Industrials",
+  "dur": 414,
+  "ch": [
+   {
+    "title": "Overview",
+    "start": 0,
+    "page": 20
+   },
+   {
+    "title": "How the money flows",
+    "start": 26.78,
+    "page": 21
+   },
+   {
+    "title": "What helps and what hurts",
+    "start": 113.54,
+    "page": 21
+   },
+   {
+    "title": "How we got here",
+    "start": 147.53,
+    "page": 22
+   },
+   {
+    "title": "Customers and unmet needs",
+    "start": 208.57,
+    "page": 23
+   },
+   {
+    "title": "Business models",
+    "start": 241.74,
+    "page": 23
+   },
+   {
+    "title": "SIT moves",
+    "start": 286.6,
+    "page": 24
+   },
+   {
+    "title": "Through your books",
+    "start": 330.31,
+    "page": 25
+   },
+   {
+    "title": "Case practice",
+    "start": 371.67,
+    "page": 25
+   }
+  ],
+  "released": "2026-12-20",
+  "pdf_page": 20,
+  "v": 3
+ },
+ {
+  "series": "Sector deep dives",
+  "n": 4,
+  "file": "audio/04-consumer-discretionary.mp3",
+  "title": "Consumer Discretionary",
+  "dur": 428,
+  "ch": [
+   {
+    "title": "Overview",
+    "start": 0,
+    "page": 25
+   },
+   {
+    "title": "How the money flows",
+    "start": 33.8,
+    "page": 26
+   },
+   {
+    "title": "What helps and what hurts",
+    "start": 117.21,
+    "page": 26
+   },
+   {
+    "title": "How we got here",
+    "start": 153.75,
+    "page": 27
+   },
+   {
+    "title": "Customers and unmet needs",
+    "start": 221.98,
+    "page": 28
+   },
+   {
+    "title": "Business models",
+    "start": 258.27,
+    "page": 28
+   },
+   {
+    "title": "SIT moves",
+    "start": 301.7,
+    "page": 29
+   },
+   {
+    "title": "Through your books",
+    "start": 343.72,
+    "page": 30
+   },
+   {
+    "title": "Case practice",
+    "start": 385.3,
+    "page": 30
+   }
+  ],
+  "released": "2026-12-20",
+  "pdf_page": 25,
+  "v": 3
+ },
+ {
+  "series": "Sector deep dives",
+  "n": 5,
+  "file": "audio/05-consumer-staples.mp3",
+  "title": "Consumer Staples",
+  "dur": 397,
+  "ch": [
+   {
+    "title": "Overview",
+    "start": 0,
+    "page": 30
+   },
+   {
+    "title": "How the money flows",
+    "start": 29.79,
+    "page": 31
+   },
+   {
+    "title": "What helps and what hurts",
+    "start": 93.67,
+    "page": 31
+   },
+   {
+    "title": "How we got here",
+    "start": 126.74,
+    "page": 32
+   },
+   {
+    "title": "Customers and unmet needs",
+    "start": 198.25,
+    "page": 33
+   },
+   {
+    "title": "Business models",
+    "start": 221.97,
+    "page": 33
+   },
+   {
+    "title": "SIT moves",
+    "start": 263.42,
+    "page": 34
+   },
+   {
+    "title": "Through your books",
+    "start": 306.11,
+    "page": 35
+   },
+   {
+    "title": "Case practice",
+    "start": 351.93,
+    "page": 35
+   }
+  ],
+  "released": "2026-12-20",
+  "pdf_page": 30,
+  "v": 3
+ },
+ {
+  "series": "Sector deep dives",
+  "n": 6,
+  "file": "audio/06-health-care.mp3",
+  "title": "Health Care",
+  "dur": 454,
+  "ch": [
+   {
+    "title": "Overview",
+    "start": 0,
+    "page": 35
+   },
+   {
+    "title": "How the money flows",
+    "start": 36.47,
+    "page": 36
+   },
+   {
+    "title": "What helps and what hurts",
+    "start": 130.06,
+    "page": 36
+   },
+   {
+    "title": "How we got here",
+    "start": 174.41,
+    "page": 37
+   },
+   {
+    "title": "Customers and unmet needs",
+    "start": 232.51,
+    "page": 38
+   },
+   {
+    "title": "Business models",
+    "start": 264.57,
+    "page": 38
+   },
+   {
+    "title": "SIT moves",
+    "start": 313.02,
+    "page": 39
+   },
+   {
+    "title": "Through your books",
+    "start": 354.94,
+    "page": 40
+   },
+   {
+    "title": "Case practice",
+    "start": 396.6,
+    "page": 40
+   }
+  ],
+  "released": "2026-12-20",
+  "pdf_page": 35,
+  "v": 3
+ },
+ {
+  "series": "Sector deep dives",
+  "n": 7,
+  "file": "audio/07-financials.mp3",
+  "title": "Financials",
+  "dur": 469,
+  "ch": [
+   {
+    "title": "Overview",
+    "start": 0,
+    "page": 40
+   },
+   {
+    "title": "How the money flows",
+    "start": 39.57,
+    "page": 41
+   },
+   {
+    "title": "What helps and what hurts",
+    "start": 137.34,
+    "page": 42
+   },
+   {
+    "title": "How we got here",
+    "start": 180.28,
+    "page": 42
+   },
+   {
+    "title": "Customers and unmet needs",
+    "start": 245.52,
+    "page": 43
+   },
+   {
+    "title": "Business models",
+    "start": 284.2,
+    "page": 43
+   },
+   {
+    "title": "SIT moves",
+    "start": 329.19,
+    "page": 44
+   },
+   {
+    "title": "Through your books",
+    "start": 374.5,
+    "page": 45
+   },
+   {
+    "title": "Case practice",
+    "start": 416.87,
+    "page": 45
+   }
+  ],
+  "released": "2026-12-20",
+  "pdf_page": 40,
+  "v": 3
+ },
+ {
+  "series": "Sector deep dives",
+  "n": 8,
+  "file": "audio/08-information-technology.mp3",
+  "title": "Information Technology",
+  "dur": 451,
+  "ch": [
+   {
+    "title": "Overview",
+    "start": 0,
+    "page": 46
+   },
+   {
+    "title": "How the money flows",
+    "start": 44.2,
+    "page": 46
+   },
+   {
+    "title": "What helps and what hurts",
+    "start": 136.38,
+    "page": 47
+   },
+   {
+    "title": "How we got here",
+    "start": 176.18,
+    "page": 47
+   },
+   {
+    "title": "Customers and unmet needs",
+    "start": 238.35,
+    "page": 48
+   },
+   {
+    "title": "Business models",
+    "start": 270.99,
+    "page": 48
+   },
+   {
+    "title": "SIT moves",
+    "start": 316.67,
+    "page": 49
+   },
+   {
+    "title": "Through your books",
+    "start": 357.99,
+    "page": 50
+   },
+   {
+    "title": "Case practice",
+    "start": 402.9,
+    "page": 50
+   }
+  ],
+  "released": "2026-12-20",
+  "pdf_page": 46,
+  "v": 3
+ },
+ {
+  "series": "Sector deep dives",
+  "n": 9,
+  "file": "audio/09-communication-services.mp3",
+  "title": "Communication Services",
+  "dur": 405,
+  "ch": [
+   {
+    "title": "Overview",
+    "start": 0,
+    "page": 50
+   },
+   {
+    "title": "How the money flows",
+    "start": 32.14,
+    "page": 51
+   },
+   {
+    "title": "What helps and what hurts",
+    "start": 100.59,
+    "page": 51
+   },
+   {
+    "title": "How we got here",
+    "start": 132.95,
+    "page": 52
+   },
+   {
+    "title": "Customers and unmet needs",
+    "start": 202.46,
+    "page": 53
+   },
+   {
+    "title": "Business models",
+    "start": 229.31,
+    "page": 53
+   },
+   {
+    "title": "SIT moves",
+    "start": 272.28,
+    "page": 54
+   },
+   {
+    "title": "Through your books",
+    "start": 314.47,
+    "page": 55
+   },
+   {
+    "title": "Case practice",
+    "start": 360.7,
+    "page": 55
+   }
+  ],
+  "released": "2026-12-20",
+  "pdf_page": 50,
+  "v": 3
+ },
+ {
+  "series": "Sector deep dives",
+  "n": 10,
+  "file": "audio/10-utilities.mp3",
+  "title": "Utilities",
+  "dur": 407,
+  "ch": [
+   {
+    "title": "Overview",
+    "start": 0,
+    "page": 55
+   },
+   {
+    "title": "How the money flows",
+    "start": 29.98,
+    "page": 56
+   },
+   {
+    "title": "What helps and what hurts",
+    "start": 95.55,
+    "page": 56
+   },
+   {
+    "title": "How we got here",
+    "start": 135.98,
+    "page": 57
+   },
+   {
+    "title": "Customers and unmet needs",
+    "start": 202.93,
+    "page": 58
+   },
+   {
+    "title": "Business models",
+    "start": 235.78,
+    "page": 58
+   },
+   {
+    "title": "SIT moves",
+    "start": 279.64,
+    "page": 59
+   },
+   {
+    "title": "Through your books",
+    "start": 322.79,
+    "page": 60
+   },
+   {
+    "title": "Case practice",
+    "start": 364.33,
+    "page": 60
+   }
+  ],
+  "released": "2026-12-20",
+  "pdf_page": 55,
+  "v": 3
+ },
+ {
+  "series": "Sector deep dives",
+  "n": 11,
+  "file": "audio/11-real-estate.mp3",
+  "title": "Real Estate",
+  "dur": 400,
+  "ch": [
+   {
+    "title": "Overview",
+    "start": 0,
+    "page": 60
+   },
+   {
+    "title": "How the money flows",
+    "start": 29.09,
+    "page": 61
+   },
+   {
+    "title": "What helps and what hurts",
+    "start": 92.37,
+    "page": 61
+   },
+   {
+    "title": "How we got here",
+    "start": 130.77,
+    "page": 62
+   },
+   {
+    "title": "Customers and unmet needs",
+    "start": 197.12,
+    "page": 63
+   },
+   {
+    "title": "Business models",
+    "start": 220.18,
+    "page": 63
+   },
+   {
+    "title": "SIT moves",
+    "start": 263.53,
+    "page": 64
+   },
+   {
+    "title": "Through your books",
+    "start": 305.19,
+    "page": 65
+   },
+   {
+    "title": "Case practice",
+    "start": 347.47,
+    "page": 65
+   }
+  ],
+  "released": "2026-12-20",
+  "pdf_page": 60,
+  "v": 3
+ },
+ {
+  "series": "Sector deep dives",
+  "n": 12,
+  "file": "audio/12-cross-sector.mp3",
+  "title": "Cross-sector themes and where operating model work is needed",
+  "dur": 219,
+  "ch": [
+   {
+    "title": "Welcome",
+    "start": 0,
+    "page": 69
+   },
+   {
+    "title": "A I and agentic A I",
+    "start": 26.37,
+    "page": 70
+   },
+   {
+    "title": "Mergers and breakups",
+    "start": 53.37,
+    "page": 70
+   },
+   {
+    "title": "Tariffs and reshoring",
+    "start": 79.05,
+    "page": 70
+   },
+   {
+    "title": "Regulatory swings",
+    "start": 96.85,
+    "page": 70
+   },
+   {
+    "title": "Private markets and wealth",
+    "start": 117.11,
+    "page": 70
+   },
+   {
+    "title": "Health and demographics",
+    "start": 141.38,
+    "page": 70
+   },
+   {
+    "title": "Where your experience lands",
+    "start": 166.06,
+    "page": 71
+   }
+  ],
+  "released": "2026-12-20",
+  "pdf_page": 69,
+  "v": 2
+ },
+ {
+  "series": "Weekly updates",
+  "tag": "Wk",
+  "n": 1,
+  "date_sort": 20261218,
+  "released": "2026-12-20",
+  "file": "audio/weekly-20261218.mp3",
+  "title": "Week of Dec 14 to 18, 2026",
+  "dur": 552,
+  "ch": [
+   {
+    "title": "Cold open",
+    "start": 0,
+    "page": 6
+   },
+   {
+    "title": "Macro backdrop",
+    "start": 41.91,
+    "page": 3
+   },
+   {
+    "title": "Information Technology",
+    "start": 90.82,
+    "page": 46
+   },
+   {
+    "title": "Consumer Discretionary",
+    "start": 142.45,
+    "page": 25
+   },
+   {
+    "title": "Communication Services",
+    "start": 184.46,
+    "page": 50
+   },
+   {
+    "title": "Financials",
+    "start": 209.23,
+    "page": 40
+   },
+   {
+    "title": "Industrials",
+    "start": 263.03,
+    "page": 20
+   },
+   {
+    "title": "Energy",
+    "start": 291.51,
+    "page": 10
+   },
+   {
+    "title": "Utilities",
+    "start": 324.39,
+    "page": 55
+   },
+   {
+    "title": "Real Estate",
+    "start": 349.96,
+    "page": 60
+   },
+   {
+    "title": "Consumer Staples",
+    "start": 376.35,
+    "page": 30
+   },
+   {
+    "title": "Health Care",
+    "start": 404.4,
+    "page": 35
+   },
+   {
+    "title": "Materials",
+    "start": 452.11,
+    "page": 15
+   },
+   {
+    "title": "Talking points",
+    "start": 474.66
+   },
+   {
+    "title": "What to watch",
+    "start": 517.33
+   }
+  ],
+  "v": 2
+ }
+]

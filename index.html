@@ -128,6 +128,42 @@ body.reading-v #here.has{display:flex}
 #here button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #here button svg{fill:#fff;stroke:none;width:20px;height:20px}
 #here button.cur{background:var(--ink);color:var(--bg)}#here button.cur svg{fill:var(--bg)}
+/* concepts */
+.pg{position:relative;width:calc(min(100%,900px) * var(--z,1));margin:0 auto}
+#pgs .pg img{width:100%;margin:0}
+.hs{position:absolute;border:0;padding:0;background:rgba(214,40,40,.10);border-bottom:2px solid var(--red);cursor:pointer}
+.hs::after{content:"";position:absolute;inset:-6px -2px}
+.pcs{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 18px;width:calc(min(100%,900px) * var(--z,1));margin:0 auto;scrollbar-width:none}
+.pcs::-webkit-scrollbar{display:none}
+.pcs .lbl{flex:none;align-self:center;font-size:12px;font-weight:700;color:var(--grey);padding-right:2px}
+.cc{flex:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:4px 12px 4px 9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:18px;font:inherit;font-size:13px;font-weight:600;white-space:nowrap}
+.cc svg{width:15px;height:15px;stroke:var(--red);fill:none;stroke-width:2}
+#cbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+#cbtn{padding:4px 10px}
+#csheet{position:fixed;left:0;right:0;bottom:0;z-index:31;background:var(--bg);border-top:3px solid var(--ink);transform:translateY(105%);transition:transform .22s ease;padding:8px 0 calc(16px + env(safe-area-inset-bottom));height:82vh;overflow:auto;overscroll-behavior:contain}
+body.csheet #scrim{opacity:1;pointer-events:auto}body.csheet #csheet{transform:none}
+#csheet .grab{width:40px;height:4px;background:var(--line);margin:4px auto 6px;border-radius:2px}
+#csheet .ctop{display:flex;align-items:center;gap:8px;min-height:44px}
+#csheet .ctop .sp{flex:1}
+#csheet .bk{all:unset;cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:flex;align-items:center;gap:4px}
+#csheet .x{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font-size:22px;color:var(--grey)}
+#csheet .grp{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--red);margin:6px 0 2px}
+#csheet h2{font-size:28px;font-weight:800;font-stretch:112%;line-height:1.1;margin:0 0 10px}
+#csheet .lead{font-size:18px;font-weight:600;line-height:1.35;margin:0 0 12px}
+#csheet p{line-height:1.5;margin:0 0 12px}
+#csheet .fx{font-family:ui-monospace,Menlo,monospace;font-size:14px;border-left:4px solid var(--red);background:light-dark(#f4f4f4,#1c1c1c);padding:10px 12px;margin:0 0 14px}
+#csheet .case{border:2px solid var(--ink);padding:10px 12px;margin:0 0 14px}
+#csheet .case b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+#csheet h4{margin:16px 0 8px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--grey)}
+#csheet .chips{display:flex;flex-wrap:wrap;gap:6px}
+#csheet .lis{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 0;border-bottom:1px solid var(--line)}
+#csheet .lis svg{width:22px;height:22px;flex:none;fill:var(--red)}
+#csheet .lis span{flex:1}#csheet .lis small{display:block;color:var(--grey);font-size:13px}
+#cq{font:inherit;padding:10px 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;min-height:46px;width:100%;box-sizing:border-box;margin:4px 0 6px}
+#csheet .gl{all:unset;cursor:pointer;box-sizing:border-box;display:block;width:100%;padding:10px 0;border-bottom:1px solid var(--line);min-height:52px}
+#csheet .gl b{display:block}#csheet .gl small{color:var(--grey);font-size:13px;line-height:1.3;display:block}
+#csheet .gh{font-size:13px;font-weight:700;color:var(--red);padding:16px 0 4px;border-bottom:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){#csheet{transition:none}}
 #upnext{margin:-8px 0 18px}#upnext .row{border-top:1px solid var(--line)}#upsub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style></head><body>
 
@@ -162,6 +198,7 @@ body.reading-v #here.has{display:flex}
     <span id="rtitle">Report</span>
     <button class="chip" id="follow" aria-pressed="true" title="Turn pages with the audio">Follow</button>
     <button class="chip" id="zoom" aria-label="Zoom pages">1x</button>
+    <button class="chip" id="cbtn" aria-label="Concepts glossary"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></button>
     <button class="chip" id="mkread" aria-pressed="false">Mark read</button>
   </div></div>
   <div id="pgs"></div>
@@ -188,6 +225,7 @@ body.reading-v #here.has{display:flex}
 </div></nav>
 
 <div id="scrim"></div>
+<div id="csheet" role="dialog" aria-modal="true" aria-label="Concept" aria-hidden="true"><div class="wrap" id="cbody"></div></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true"><div class="wrap">
   <div class="grab"></div>
   <h4>Appearance</h4>
@@ -232,7 +270,7 @@ function show(v,push){if(v===view)return;view=v;document.querySelectorAll('.view
   if(v==='listen')drawListen();
   scrollTo(0,v==='read'?scrollY:0);
   if(push)history.pushState({v},'');}
-window.addEventListener('popstate',ev=>{if(body.classList.contains('menu')){closeMenu();return}show((ev.state&&ev.state.v)||'listen',false)});
+window.addEventListener('popstate',ev=>{if(body.classList.contains('csheet')){cstack.pop();if(cstack.length)drawConcept();else closeConcept();return}if(body.classList.contains('menu')){closeMenu();return}show((ev.state&&ev.state.v)||'listen',false)});
 history.replaceState({v:'listen'},'');
 $('tabs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)show(b.dataset.v,true)});
 $('goread').addEventListener('click',()=>show('read',true));
@@ -305,7 +343,7 @@ function setZoom(){$('pgs').style.setProperty('--z',zm);$('zoom').textContent=zm
 $('zoom').addEventListener('click',()=>{const p=built?curPage():1;zm=ZS[(ZS.indexOf(zm)+1)%ZS.length];setZoom();goPage(p,false)});setZoom();
 function drawFollow(){$('follow').setAttribute('aria-pressed',String(follow));$('follow').textContent=follow?'Following':'Follow'}
 $('follow').addEventListener('click',()=>{follow=!follow;store.set('follow',follow);drawFollow();if(follow)toChPage(true)});drawFollow();
-function buildPages(){if(built)return;built=true;let h='';for(let i=1;i<=NP;i++){h+=`<img id="pg${i}" data-p="${i}" src="/report/p-${String(i).padStart(2,'0')}.jpg" width="900" height="1250" loading="${i<4?'eager':'lazy'}" alt="Report page ${i}">`}$('pgs').innerHTML=h;
+function buildPages(){if(built)return;built=true;let h='';for(let i=1;i<=NP;i++){h+=`<div class="pg" data-p="${i}"><img id="pg${i}" data-p="${i}" src="/report/p-${String(i).padStart(2,'0')}.jpg" width="900" height="1250" loading="${i<4?'eager':'lazy'}" alt="Report page ${i}"></div><div class="pcs" id="pcs${i}"></div>`}$('pgs').innerHTML=h;loadConcepts().then(drawPageConcepts);
   const io=new IntersectionObserver(es=>es.forEach(en=>{const pg=+en.target.dataset.p;if(en.isIntersecting){clearTimeout(en.target._t);en.target._t=setTimeout(()=>notePage(pg),1500)}else clearTimeout(en.target._t)}),{rootMargin:'-40% 0px -40% 0px'});
   document.querySelectorAll('#pgs img').forEach(im=>io.observe(im))}
 function pageFor(){if(cur==null)return 1;const e=E[cur],c=e.ch[chIdx()];return(c&&c.page)||e.pdf_page||1}
@@ -337,6 +375,43 @@ $('here').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!
   if(i!==cur){load(i,false);au.addEventListener('loadedmetadata',()=>setTimeout(go,0),{once:true})}else go()});
 let hereRaf=0;addEventListener('scroll',()=>{if(view!=='read')return;cancelAnimationFrame(hereRaf);hereRaf=requestAnimationFrame(()=>drawHere(false))},{passive:true});
 ['play','pause'].forEach(t=>au.addEventListener(t,()=>drawHere(true)));
+/* ---------- concepts: tap a term to go deeper ---------- */
+const BULB='<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>';
+let CX=null,CM={},cstack=[];
+function loadConcepts(){if(CX)return Promise.resolve(CX);return fetch('/concepts.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>caches.match('/concepts.json').then(r=>r?r.json():{concepts:[],spots:{}})).then(d=>{CX=d;d.concepts.forEach(c=>CM[c.id]=c);return d})}
+function drawPageConcepts(){if(!CX)return;for(let p=1;p<=NP;p++){const ids=CX.concepts.filter(c=>c.pages.includes(p)).map(c=>c.id);const el=$('pcs'+p);
+  el.innerHTML=ids.length?'<span class="lbl">Go deeper</span>'+ids.map(id=>`<button class="cc" data-c="${id}">${BULB}${esc(CM[id].term)}</button>`).join(''):'';
+  const wrap=document.querySelector(`.pg[data-p="${p}"]`);(CX.spots[p]||[]).forEach(([id,x,y,w,h])=>{const b=document.createElement('button');b.className='hs';b.dataset.c=id;b.setAttribute('aria-label','Explain '+CM[id].term);b.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${h}%`;wrap.appendChild(b)})}}
+$('pgs').addEventListener('click',ev=>{const b=ev.target.closest('[data-c]');if(b)openConcept(b.dataset.c)});
+$('cbtn').addEventListener('click',()=>openConcept(null));
+function pageLabel(p){const D=E.filter(e=>e.series!=='Weekly updates');for(const e of D){const c=e.ch.filter(c=>c.page===p);if(c.length)return c[c.length-1].title+' \u00b7 '+e.title}for(const e of D){const rg=epRange(e);if(rg&&p>=rg[0]&&p<=rg[1])return e.title}return 'Report'}
+function openConcept(id){loadConcepts().then(()=>{if(!body.classList.contains('csheet')){body.classList.add('csheet');$('csheet').setAttribute('aria-hidden','false');cstack=[]}
+  cstack.push(id);history.pushState({v:view,c:1},'');drawConcept()})}
+function closeConcept(){body.classList.remove('csheet');$('csheet').setAttribute('aria-hidden','true');cstack=[]}
+function drawConcept(){const id=cstack[cstack.length-1],b=$('cbody');const back=cstack.length>1?`<button class="bk" data-act="back">\u2039 Back</button>`:(id?`<button class="bk" data-act="all">All concepts</button>`:'');
+  let h=`<div class="grab"></div><div class="ctop">${back}<span class="sp"></span><button class="x" data-act="close" aria-label="Close">\u2715</button></div>`;
+  if(!id){h+=`<h2>Concepts</h2><input id="cq" type="search" placeholder="Search ${CX.concepts.length} concepts" aria-label="Search concepts"><div id="clist"></div>`;b.innerHTML=h;drawGloss('');$('cq').addEventListener('input',ev=>drawGloss(ev.target.value));$('csheet').scrollTop=0;return}
+  const c=CM[id];
+  h+=`<div class="grp">${esc(c.group)}</div><h2>${esc(c.term)}</h2><p class="lead">${esc(c.short)}</p><p>${esc(c.body)}</p>`;
+  if(c.formula)h+=`<div class="fx">${esc(c.formula)}</div>`;
+  h+=`<div class="case"><b>In a case</b>${esc(c.case)}</div>`;
+  const pg=c.pages.slice(0,6);
+  if(pg.length){h+='<h4>In the report</h4>';h+=pg.map(p=>{const cs=chaptersFor(p);const o=cs[0];
+    return `<button class="lis" data-act="page" data-p="${p}"><svg viewBox="0 0 24 24" style="fill:none;stroke:var(--red);stroke-width:2"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg><span>Page ${p}<small>${esc(pageLabel(p))}</small></span></button>`+
+      (o?`<button class="lis" data-act="listen" data-i="${o.i}" data-j="${o.j}"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Listen to this part<small>${esc(E[o.i].ch[o.j].title)} \u00b7 ${esc(E[o.i].title)}</small></span></button>`:'')}).join('')}
+  if(c.related.length)h+='<h4>Related</h4><div class="chips">'+c.related.filter(r=>CM[r]).map(r=>`<button class="cc" data-c="${r}">${BULB}${esc(CM[r].term)}</button>`).join('')+'</div>';
+  b.innerHTML=h;$('csheet').scrollTop=0}
+function drawGloss(q){q=q.trim().toLowerCase();const L=CX.concepts.filter(c=>!q||(c.term+' '+c.short+' '+c.body).toLowerCase().includes(q));let g='',h='';
+  L.forEach(c=>{if(c.group!==g){g=c.group;h+=`<div class="gh">${esc(g)}</div>`}h+=`<button class="gl" data-c="${c.id}"><b>${esc(c.term)}</b><small>${esc(c.short)}</small></button>`});
+  $('clist').innerHTML=h||'<p style="color:var(--grey);padding:12px 0">No concept matches that. Try a shorter word.</p>'}
+$('csheet').addEventListener('click',ev=>{const t=ev.target.closest('[data-c],[data-act]');if(!t)return;
+  if(t.dataset.c){cstack.push(t.dataset.c);history.pushState({v:view,c:1},'');drawConcept();return}
+  const a=t.dataset.act;
+  if(a==='close'||a==='back')history.back();
+  else if(a==='all'){cstack.push(null);history.pushState({v:view,c:1},'');drawConcept()}
+  else if(a==='page'){const p=+t.dataset.p;const n=cstack.length;closeConcept();history.go(-n);setTimeout(()=>{if(view!=='read')show('read',true);follow=false;store.set('follow',false);drawFollow();buildPages();setTimeout(()=>goPage(p,true),60)},120)}
+  else if(a==='listen'){const i=+t.dataset.i,j=+t.dataset.j;const go=()=>{au.currentTime=E[i].ch[j].start;au.play().catch(()=>{});lastCh=j;drawListen();drawMini();drawHere(true)};
+    if(i!==cur){load(i,false);au.addEventListener('loadedmetadata',()=>setTimeout(go,0),{once:true})}else go()}});
 /* ---------- offline ---------- */
 async function saved(f){try{return !!(await (await caches.open('im-audio')).match(f))}catch(e){return false}}
 async function drawSave(){if(cur==null)return;const s=await saved(E[cur].file);$('save').setAttribute('aria-pressed',String(s));$('save').querySelector('span').textContent=s?'Saved offline':'Save offline'}
@@ -346,8 +421,8 @@ $('save').addEventListener('click',async()=>{const e=E[cur],f=e.file,c=await cac
 /* ---------- menu: theme + alerts ---------- */
 function openMenu(){body.classList.add('menu');$('sheet').setAttribute('aria-hidden','false');$('more').setAttribute('aria-expanded','true');history.pushState({v:view,m:1},'');drawAlerts()}
 function closeMenu(){body.classList.remove('menu');$('sheet').setAttribute('aria-hidden','true');$('more').setAttribute('aria-expanded','false')}
-$('more').addEventListener('click',openMenu);$('scrim').addEventListener('click',()=>history.back());
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&body.classList.contains('menu'))history.back()});
+$('more').addEventListener('click',openMenu);$('scrim').addEventListener('click',()=>{if(body.classList.contains('csheet')){const n=cstack.length;closeConcept();history.go(-n)}else history.back()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&(body.classList.contains('menu')||body.classList.contains('csheet')))history.back()});
 function applyTheme(t){if(t==='system')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;
   document.querySelectorAll('#thm button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t)));
   document.querySelectorAll('meta[name=theme-color]').forEach(m=>{m.content=t==='system'?(m.media.includes('dark')?'#0e0e0e':'#ffffff'):(t==='dark'?'#0e0e0e':'#ffffff')})}
