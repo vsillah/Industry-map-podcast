@@ -190,6 +190,13 @@ html[data-theme=dark] #pimg{filter:invert(.92) hue-rotate(180deg)}
 #phint.on{display:flex}#phint svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
 #pzoom{position:absolute;right:10px;z-index:2;display:flex;flex-direction:column;gap:6px}
 #pzoom .pb{background:var(--bg);border:1.5px solid var(--line);width:44px}
+#ptop,#pbot,#pzoom,#pdots{transition:transform .2s ease,opacity .2s ease}
+#pres.bare #ptop{transform:translateY(-110%);opacity:0;pointer-events:none}
+#pres.bare #pbot{transform:translateY(110%);opacity:0;pointer-events:none}
+#pres.bare #pzoom,#pres.bare #pdots{opacity:0;pointer-events:none}
+#pimg{transition:transform .2s ease}#pimg.drag{transition:none}
+#pspot{transition:left .2s ease,top .2s ease,width .2s ease,height .2s ease}#pres.dragging #pspot{transition:none}
+@media (prefers-reduced-motion:reduce){#ptop,#pbot,#pzoom,#pdots,#pimg,#pspot{transition:none}}
 body.pres #here,body.pres #mini{display:none!important}
 body.csheet #csheet{z-index:46}body.csheet #scrim{z-index:45}
 #upnext{margin:-8px 0 18px}#upnext .row{border-top:1px solid var(--line)}#upsub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -463,12 +470,13 @@ let SL=null,pmode=store.get('pmode','sec'),pi=0,pz=1,ppx=0,ppy=0,pOpen=false,pNo
 function loadSlides(){if(SL)return Promise.resolve(SL);return fetch('/slides.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>caches.match('/slides.json').then(r=>r?r.json():[])).then(d=>(SL=d))}
 function plist(){if(pmode==='page'){const a=[];for(let p=1;p<=NP;p++)a.push({p,x:0,y:0,w:1,h:1});return a}return SL}
 function pIndexFor(pg,fy){const L=plist();let best=L.findIndex(s=>s.p===pg);if(best<0)return 0;if(fy!=null){L.forEach((s,i)=>{if(s.p===pg&&fy>=s.y-0.01)best=i})}return best}
-function openPresent(pg,fy){loadSlides().then(()=>{pi=pIndexFor(pg,fy);pz=1;ppx=ppy=0;pOpen=true;body.classList.add('pres');$('pres').setAttribute('aria-hidden','false');history.pushState({v:view,p:1},'');drawPres(true);
+function openPresent(pg,fy){loadSlides().then(()=>{pi=pIndexFor(pg,fy);pz=1;ppx=ppy=0;pOpen=true;pbare=false;$('pres').classList.remove('bare');body.classList.add('pres');$('pres').setAttribute('aria-hidden','false');history.pushState({v:view,p:1},'');drawPres(true);
   const n=store.get('phints',0);if(innerHeight>innerWidth&&n<3){store.set('phints',n+1);$('phint').classList.add('on');setTimeout(()=>$('phint').classList.remove('on'),4500)}})}
 function closePresent(){if(!pOpen)return;pOpen=false;body.classList.remove('pres');$('pres').setAttribute('aria-hidden','true');$('phint').classList.remove('on');const s=plist()[pi];if(s)goPageY(s.p,s.y)}
 function goPageY(pg,fy){const el=$('pg'+pg);if(!el)return;const y=el.getBoundingClientRect().top+scrollY+el.offsetHeight*fy-57-52-10;scrollTo({top:Math.max(0,y),behavior:'auto'})}
-function parea(){const t=$('ptop').offsetHeight,b=$('pbot').offsetHeight;return{x:8,y:t+8,w:innerWidth-16,h:innerHeight-t-b-24}}
-function drawPres(newSlide){const L=plist(),s=L[pi];if(!s)return;const im=$('pimg'),src='/report/hd/p-'+String(s.p).padStart(2,'0')+'.jpg';if(!im.src.endsWith(src))im.src=src;
+let pbare=false;function parea(){if(pbare)return{x:6,y:6,w:innerWidth-12,h:innerHeight-12};const t=$('ptop').offsetHeight,b=$('pbot').offsetHeight;return{x:8,y:t+8,w:innerWidth-16,h:innerHeight-t-b-24}}
+function setBare(v){pbare=v;$('pres').classList.toggle('bare',v);drawPres(false)}
+function drawPres(newSlide){const L=plist(),s=L[pi];if(!s)return;if(newSlide){$('pimg').classList.add('drag');$('pres').classList.add('dragging');requestAnimationFrame(()=>requestAnimationFrame(()=>{$('pimg').classList.remove('drag');$('pres').classList.remove('dragging')}))}const im=$('pimg'),src='/report/hd/p-'+String(s.p).padStart(2,'0')+'.jpg';if(!im.src.endsWith(src))im.src=src;
   const A=parea(),sw=s.w*PW,sh=s.h*PH,base=Math.min(A.w/sw,A.h/sh),sc=base*pz;
   const cx=A.x+A.w/2,cy=A.y+A.h/2,tx=cx-(s.x*PW+sw/2)*sc+ppx,ty=cy-(s.y*PH+sh/2)*sc+ppy;
   im.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;
@@ -497,18 +505,18 @@ function pzoomBy(f,cx,cy){const A=parea();if(cx==null){cx=A.x+A.w/2;cy=A.y+A.h/2
 $('pzin').addEventListener('click',()=>pzoomBy(1.6));$('pzout').addEventListener('click',()=>pzoomBy(1/1.6));
 addEventListener('resize',()=>{if(pOpen)drawPres(false)});
 addEventListener('keydown',ev=>{if(!pOpen||body.classList.contains('csheet'))return;if(ev.key==='ArrowRight'||ev.key===' '&&!ev.target.closest('button'))pgo(1);else if(ev.key==='ArrowLeft')pgo(-1);else if(ev.key==='+'||ev.key==='=')pzoomBy(1.6);else if(ev.key==='-')pzoomBy(1/1.6)});
-(()=>{const st=$('pstage'),P=new Map();let g=null,lastTap=0;
+(()=>{const st=$('pstage'),P=new Map();let g=null,lastTap=0,tapT=0;
   st.addEventListener('pointerdown',ev=>{st.setPointerCapture(ev.pointerId);P.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
-    if(P.size===1)g={t:'one',x0:ev.clientX,y0:ev.clientY,px:ppx,py:ppy,moved:false};
+    $('pimg').classList.add('drag');$('pres').classList.add('dragging');if(P.size===1)g={t:'one',x0:ev.clientX,y0:ev.clientY,px:ppx,py:ppy,moved:false};
     else if(P.size===2){const [a,b]=[...P.values()];g={t:'pinch',d0:Math.hypot(a.x-b.x,a.y-b.y),z0:pz,px:ppx,py:ppy,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2}}});
   st.addEventListener('pointermove',ev=>{if(!P.has(ev.pointerId)||!g)return;P.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
     if(g.t==='one'){const dx=ev.clientX-g.x0,dy=ev.clientY-g.y0;if(Math.abs(dx)+Math.abs(dy)>8)g.moved=true;if(pz>1.01){ppx=g.px+dx;ppy=g.py+dy;drawPres(false)}}
     else if(g.t==='pinch'&&P.size===2){const [a,b]=[...P.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const nz=Math.max(1,Math.min(5,g.z0*d/g.d0));
       const A=parea(),ox=A.x+A.w/2,oy=A.y+A.h/2,r=nz/g.z0;ppx=(g.px-(g.cx-ox))*r+(g.cx-ox);ppy=(g.py-(g.cy-oy))*r+(g.cy-oy);pz=nz;if(pz<=1.01){pz=1;ppx=ppy=0}drawPres(false)}});
-  const up=ev=>{if(!P.has(ev.pointerId))return;P.delete(ev.pointerId);if(!g)return;
+  const up=ev=>{if(!P.has(ev.pointerId))return;P.delete(ev.pointerId);if(!P.size){$('pimg').classList.remove('drag');$('pres').classList.remove('dragging')}if(!g)return;
     if(g.t==='one'&&P.size===0){const dx=ev.clientX-g.x0,dy=ev.clientY-g.y0;
       if(pz<=1.01&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){pgo(dx<0?1:-1)}
-      else if(!g.moved){const now=Date.now();if(now-lastTap<300){pzoomBy(pz>1.01?1/pz:2.5,ev.clientX,ev.clientY);lastTap=0}else lastTap=now}
+      else if(!g.moved){const now=Date.now();if(now-lastTap<300){clearTimeout(tapT);pzoomBy(pz>1.01?1/pz:2.5,ev.clientX,ev.clientY);lastTap=0}else{lastTap=now;const y=ev.clientY;tapT=setTimeout(()=>{const edge=Math.max(48,innerHeight*0.12);if(pbare)setBare(false);else if(y>edge&&y<innerHeight-edge||innerHeight>innerWidth)setBare(true)},300)}}
       g=null}else if(g.t==='pinch'&&P.size<2)g=null};
   st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up)})();
 /* ---------- offline ---------- */
