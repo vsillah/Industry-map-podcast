@@ -241,7 +241,7 @@ $('minfo').addEventListener('click',()=>show('listen',true));
 /* ---------- player ---------- */
 function chIdx(){if(cur==null)return 0;const e=E[cur];let k=0;e.ch.forEach((c,j)=>{if(au.currentTime>=c.start-0.5)k=j});return k}
 function load(i,play){
-  cur=i;const e=E[i];au.src=e.file;au.playbackRate=speed;
+  cur=i;const e=E[i];au.src=e.file+(e.v?'?v='+e.v:'');au.playbackRate=speed;
   $('bn').textContent=tagOf(e);$('ttl').textContent=e.title;
   $('meta').textContent=e.series+' · '+(relOf(e)?new Date(relOf(e)+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})+' · ':'')+fmt(e.dur);
   $('ch').innerHTML=e.ch.map((c,j)=>`<li><button data-c="${j}"><span class="ts">${fmt(c.start)}</span><span>${esc(c.title)}</span><span class="pg">${c.page?'p. '+c.page:''}</span></button></li>`).join('');
@@ -340,7 +340,7 @@ let hereRaf=0;addEventListener('scroll',()=>{if(view!=='read')return;cancelAnima
 /* ---------- offline ---------- */
 async function saved(f){try{return !!(await (await caches.open('im-audio')).match(f))}catch(e){return false}}
 async function drawSave(){if(cur==null)return;const s=await saved(E[cur].file);$('save').setAttribute('aria-pressed',String(s));$('save').querySelector('span').textContent=s?'Saved offline':'Save offline'}
-$('save').addEventListener('click',async()=>{const e=E[cur],f=e.file,c=await caches.open('im-audio');if(await c.match(f)){await c.delete(f)}else{$('save').querySelector('span').textContent='Saving...';const r=await fetch(f);if(r.ok)await c.put(f,r);
+$('save').addEventListener('click',async()=>{const e=E[cur],f=e.file,c=await caches.open('im-audio');if(await c.match(f)){await c.delete(f)}else{$('save').querySelector('span').textContent='Saving...';const r=await fetch(f+(e.v?'?v='+e.v:''));if(r.ok)await c.put(f,r);
   try{const rg=epRange(e);if(rg){const rc=await caches.open('im-report');for(let i=rg[0];i<=rg[1];i++){const u='/report/p-'+String(i).padStart(2,'0')+'.jpg';if(!(await rc.match(u))){const q=await fetch(u);if(q.ok)await rc.put(u,q)}}}}catch(x){}}drawSave()});
 
 /* ---------- menu: theme + alerts ---------- */
