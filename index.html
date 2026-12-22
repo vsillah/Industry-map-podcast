@@ -342,12 +342,24 @@ function load(i,play){
   au.addEventListener('loadedmetadata',()=>{if(pos&&pos<e.dur-10)au.currentTime=pos;au.playbackRate=speed;drawTime()},{once:true});
   store.set('lastf',e.file);lastCh=-1;
   if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:e.title,artist:'Market Griot',album:e.series,artwork:[{src:'/icons/icon-512.png',sizes:'512x512',type:'image/png'}]});
-    navigator.mediaSession.setActionHandler('nexttrack',nextCh);navigator.mediaSession.setActionHandler('previoustrack',()=>{au.currentTime=Math.max(0,au.currentTime-15)})}
+    const ms=navigator.mediaSession,H=(a,f)=>{try{ms.setActionHandler(a,f)}catch(x){}};
+    H('play',()=>au.play().catch(()=>{}));H('pause',()=>{userPaused=true;au.pause()});H('nexttrack',nextCh);H('previoustrack',()=>{au.currentTime=Math.max(0,au.currentTime-15)});
+    H('seekbackward',d=>{au.currentTime=Math.max(0,au.currentTime-((d&&d.seekOffset)||15))});H('seekforward',d=>{au.currentTime=Math.min(au.duration||1e9,au.currentTime+((d&&d.seekOffset)||30))});
+    H('seekto',d=>{if(d&&d.seekTime!=null)au.currentTime=d.seekTime})}
   drawListen();drawMini();drawSave();drawMk();if(view==='eps')drawNav();
   if(play)au.play().catch(()=>{});
 }
 function nextCh(){if(cur==null)return;const e=E[cur],k=chIdx();if(k+1<e.ch.length)au.currentTime=e.ch[k+1].start;else if(cur+1<E.length)load(cur+1,true)}
-const toggle=()=>{au.paused?au.play().catch(()=>{}):au.pause()};
+const toggle=()=>{if(au.paused)au.play().catch(()=>{});else{userPaused=true;au.pause()}};
+function msState(){if(!('mediaSession' in navigator))return;try{navigator.mediaSession.playbackState=au.paused?'paused':'playing';if(au.duration&&isFinite(au.duration))navigator.mediaSession.setPositionState({duration:au.duration,playbackRate:au.playbackRate||1,position:Math.min(au.currentTime,au.duration)})}catch(x){}}
+['play','pause','ratechange','seeked','loadedmetadata'].forEach(t=>au.addEventListener(t,msState));au.preload='auto';
+/* keep going with the screen locked: if the stream stalls or errors while we meant to play, reload it at the same spot */
+let lastT=0,lastMove=Date.now(),userPaused=false;
+au.addEventListener('timeupdate',()=>{if(au.currentTime!==lastT){lastT=au.currentTime;lastMove=Date.now()}});
+au.addEventListener('play',()=>{userPaused=false;lastMove=Date.now()});
+function revive(){if(cur==null||userPaused||au.ended)return;const t=au.currentTime,e=E[cur];au.src=e.file+(e.v?'?v='+e.v:'');au.addEventListener('loadedmetadata',()=>{au.currentTime=t;au.playbackRate=speed;au.play().catch(()=>{})},{once:true})}
+au.addEventListener('error',()=>setTimeout(revive,1500));
+setInterval(()=>{if(!au.paused&&!au.ended&&Date.now()-lastMove>12000){lastMove=Date.now();revive()}},4000);
 let seeking=false;
 function drawTime(){if(cur==null)return;const d=au.duration||E[cur].dur;$('tdur').textContent=fmt(d);$('tcur').textContent=fmt(seeking?+$('seek').value:au.currentTime);
   if(!seeking){$('seek').max=Math.floor(d);$('seek').value=Math.floor(au.currentTime)}
@@ -500,7 +512,7 @@ $('pclose').addEventListener('click',()=>history.back());
 $('pmode').addEventListener('click',()=>{const s=plist()[pi];pmode=pmode==='sec'?'page':'sec';store.set('pmode',pmode);pi=pIndexFor(s.p,pmode==='sec'?s.y:null);pz=1;ppx=ppy=0;drawPres(true)});
 $('pcon').addEventListener('click',()=>{const s=plist()[pi];loadConcepts().then(()=>{const ids=CX.concepts.filter(c=>c.pages.includes(s.p));if(ids.length===1)openConcept(ids[0].id);else{openConcept(null);setTimeout(()=>{$('cq').value='';drawGlossPage(s.p)},30)}})});
 function drawGlossPage(p){const L=CX.concepts.filter(c=>c.pages.includes(p));$('clist').innerHTML=`<div class="gh">On page ${p}</div>`+L.map(c=>`<button class="gl" data-c="${c.id}"><b>${esc(c.term)}</b><small>${esc(c.short)}</small></button>`).join('')}
-$('ppp').addEventListener('click',()=>{if(cur==null)return;if(au.paused)au.play().catch(()=>{});else au.pause()});
+$('ppp').addEventListener('click',()=>{if(cur==null)return;if(au.paused)au.play().catch(()=>{});else{userPaused=true;au.pause()}});
 ['play','pause'].forEach(t=>au.addEventListener(t,()=>{if(pOpen)drawPP()}));
 function pzoomBy(f,cx,cy){const A=parea();if(cx==null){cx=A.x+A.w/2;cy=A.y+A.h/2}const nz=Math.max(1,Math.min(5,pz*f));const r=nz/pz;
   const ox=A.x+A.w/2,oy=A.y+A.h/2;ppx=(ppx-(cx-ox))*r+(cx-ox);ppy=(ppy-(cy-oy))*r+(cy-oy);pz=nz;if(pz===1){ppx=ppy=0}drawPres(false)}
@@ -528,18 +540,46 @@ $('save').addEventListener('click',async()=>{const e=E[cur],f=e.file,c=await cac
   try{const rg=epRange(e);if(rg){const rc=await caches.open('im-report');for(let i=rg[0];i<=rg[1];i++){for(const u of ['/report/p-'+String(i).padStart(2,'0')+'.jpg','/report/hd/p-'+String(i).padStart(2,'0')+'.jpg']){if(!(await rc.match(u))){const q=await fetch(u);if(q.ok)await rc.put(u,q)}}}}}catch(x){}}drawSave()});
 
 /* ---------- save everything for offline (flights) ---------- */
-let saBusy=false;
+/* Uses Android's Background Fetch when available, so the download keeps going with the phone locked
+   (progress shows as a notification). Otherwise it runs in the app and keeps the screen awake. */
+let saBusy=false,wl=null;
 function drawSaveAll(){if(saBusy)return;const t=store.get('savedall',0);if(t){const d=new Date(t);$('satitle').textContent='Saved for offline \u2713';$('sasub').textContent='Last saved '+d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'. Tap to check for new episodes.'}}
-async function saveAll(){if(saBusy)return;saBusy=true;try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(x){}
-  const ac=await caches.open('im-audio'),rc=await caches.open('im-report'),sv=store.get('savedv',{}),jobs=[];
-  for(const u of ['/episodes.json','/concepts.json','/slides.json'])jobs.push(async()=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw 0});
-  for(const e of E){if(!(await ac.match(e.file))||sv[e.file]!==(e.v||0))jobs.push(async()=>{const r=await fetch(e.file+(e.v?'?v='+e.v:''));if(!r.ok)throw 0;await ac.put(e.file,r);sv[e.file]=e.v||0;store.set('savedv',sv)})}
-  for(let i=1;i<=NP;i++)for(const u of ['/report/p-'+String(i).padStart(2,'0')+'.jpg','/report/hd/p-'+String(i).padStart(2,'0')+'.jpg'])if(!(await rc.match(u)))jobs.push(async()=>{const r=await fetch(u);if(!r.ok)throw 0;await rc.put(u,r)});
-  let done=0,fail=0;const n=jobs.length;$('satitle').textContent='Saving for offline...';
-  const tick=()=>{$('sasub').textContent=`${done} of ${n} saved${fail?', '+fail+' failed':''}. Keep the app open.`};tick();
-  let k=0;await Promise.all([0,1,2,3].map(async()=>{while(k<jobs.length){const j=jobs[k++];try{await j()}catch(x){fail++}done++;tick()}}));
-  saBusy=false;if(fail){$('satitle').textContent='Some items didn\u2019t save';$('sasub').textContent=fail+' of '+n+' failed. Tap to try again on Wi-Fi.'}else{store.set('savedall',Date.now());drawSaveAll()}drawSave()}
-$('saveall').addEventListener('click',saveAll);drawSaveAll();
+const hd=i=>'/report/hd/p-'+String(i).padStart(2,'0')+'.jpg',lo=i=>'/report/p-'+String(i).padStart(2,'0')+'.jpg';
+async function missing(){const ac=await caches.open('im-audio'),rc=await caches.open('im-report'),sv=store.get('savedv',{}),urls=[],vers={};
+  for(const e of E){if(!(await ac.match(e.file))||sv[e.file]!==(e.v||0)){urls.push('/'+e.file+(e.v?'?v='+e.v:''));vers[e.file]=e.v||0}}
+  for(let i=1;i<=NP;i++)for(const u of [lo(i),hd(i)])if(!(await rc.match(u)))urls.push(u);
+  return{urls,vers}}
+async function reconcile(){const pend=store.get('savepend',null);if(!pend)return drawSaveAll();
+  let reg;try{reg=await navigator.serviceWorker.ready}catch(x){}
+  const f=reg&&reg.backgroundFetch?await reg.backgroundFetch.get(pend.id):null;
+  if(f&&f.result===''){watchFetch(f);return}
+  const ac=await caches.open('im-audio'),sv=store.get('savedv',{});let ok=true;
+  for(const [file,v] of Object.entries(pend.vers)){if(await ac.match(file))sv[file]=v;else ok=false}store.set('savedv',sv);
+  const left=(await missing()).urls.length;store.set('savepend',null);saBusy=false;
+  if(ok&&left===0){store.set('savedall',Date.now());drawSaveAll()}else{$('satitle').textContent='Some items didn\u2019t save';$('sasub').textContent=left+' still to save. Tap to finish on Wi-Fi.'}drawSave()}
+function watchFetch(f){saBusy=true;$('satitle').textContent='Saving for offline...';
+  const tick=()=>{$('sasub').textContent=`${Math.round(f.downloaded/1048576)} of about ${f.downloadTotal?Math.round(f.downloadTotal/1048576):80} MB. It keeps going if your phone locks.`};tick();
+  f.addEventListener('progress',()=>{tick();if(f.result!==''){saBusy=false;setTimeout(reconcile,1500)}})}
+async function saveAll(){if(saBusy)return;try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(x){}
+  for(const u of ['/episodes.json','/concepts.json','/slides.json'])fetch(u,{cache:'no-cache'}).catch(()=>{});
+  const {urls,vers}=await missing();if(!urls.length){store.set('savedall',Date.now());drawSaveAll();return}
+  let reg=null;try{reg=await navigator.serviceWorker.ready}catch(x){}
+  if(reg&&reg.backgroundFetch){try{const id='mg-save-'+Date.now();
+      const f=await reg.backgroundFetch.fetch(id,urls,{title:'Market Griot: saving for offline',icons:[{src:'/icons/icon-192.png',sizes:'192x192',type:'image/png'}]});
+      store.set('savepend',{id,vers});watchFetch(f);return}catch(x){console.log('bgfetch failed, falling back',x)}}
+  // fallback: download in the app, keep the screen on
+  saBusy=true;const getWL=async()=>{try{if('wakeLock' in navigator&&document.visibilityState==='visible')wl=await navigator.wakeLock.request('screen')}catch(x){}};await getWL();
+  const vis=()=>{if(document.visibilityState==='visible'&&saBusy)getWL()};document.addEventListener('visibilitychange',vis);
+  const ac=await caches.open('im-audio'),rc=await caches.open('im-report'),sv=store.get('savedv',{});
+  let done=0,fail=0,k=0;const n=urls.length;$('satitle').textContent='Saving for offline...';
+  const tick=()=>{$('sasub').textContent=`${done} of ${n} saved${fail?', '+fail+' failed':''}. Keep the app open; the screen will stay on.`};tick();
+  await Promise.all([0,1,2,3].map(async()=>{while(k<n){const u=urls[k++];try{const r=await fetch(u);if(!r.ok)throw 0;const path=u.split('?')[0];
+    if(path.startsWith('/audio/')){await ac.put(path.slice(1),r);const file=path.slice(1);sv[file]=vers[file];store.set('savedv',sv)}else await rc.put(path,r)}catch(x){fail++}done++;tick()}}));
+  saBusy=false;document.removeEventListener('visibilitychange',vis);try{wl&&wl.release()}catch(x){}
+  if(fail){$('satitle').textContent='Some items didn\u2019t save';$('sasub').textContent=fail+' of '+n+' failed. Tap to try again on Wi-Fi.'}else{store.set('savedall',Date.now());drawSaveAll()}drawSave()}
+$('saveall').addEventListener('click',saveAll);
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',ev=>{if(ev.data&&ev.data.type==='saved')setTimeout(reconcile,500)});
+setTimeout(reconcile,800);
 /* ---------- menu: theme + alerts ---------- */
 function openMenu(){body.classList.add('menu');$('sheet').setAttribute('aria-hidden','false');$('more').setAttribute('aria-expanded','true');history.pushState({v:view,m:1},'');drawAlerts()}
 function closeMenu(){body.classList.remove('menu');$('sheet').setAttribute('aria-hidden','true');$('more').setAttribute('aria-expanded','false')}
